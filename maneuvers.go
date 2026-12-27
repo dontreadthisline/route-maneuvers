@@ -11,9 +11,10 @@ type coordinate [2]float64
 type feature struct {
 	Type       string `json:"type"`
 	Properties struct {
-		WayID    *int64   `json:"osm_way_id"`
-		Name     string   `json:"name"`
-		Distance *float64 `json:"distance"`
+		Nav      *junction `json:"nav,omitempty"`
+		WayID    *int64    `json:"osm_way_id"`
+		Name     string    `json:"name"`
+		Distance *float64  `json:"distance"`
 	} `json:"properties"`
 	Geometry struct {
 		Type        string       `json:"type"`

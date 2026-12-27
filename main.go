@@ -50,12 +50,31 @@ func serve() http.Handler {
 			write(w, code, map[string]string{"detail": "请求体必须是单份路线 GeoJSON，最大 8 MiB"})
 			return
 		}
-		list, err := build(fc)
+		algorithm := r.URL.Query().Get("algorithm")
+		if algorithm == "" {
+			algorithm = "baseline"
+			for _, f := range fc.Features {
+				if f.Properties.Nav != nil {
+					algorithm = "topology"
+					break
+				}
+			}
+		}
+		var list any
+		switch algorithm {
+		case "baseline":
+			list, err = build(fc)
+		case "topology":
+			list, err = topology(fc)
+		default:
+			write(w, 400, map[string]string{"detail": "algorithm 仅支持 topology 或 baseline"})
+			return
+		}
 		if err != nil {
 			write(w, 422, map[string]string{"detail": err.Error()})
 			return
 		}
-		write(w, 200, map[string]any{"locale": "zh-CN", "maneuvers": list})
+		write(w, 200, map[string]any{"locale": "zh-CN", "algorithm": algorithm, "maneuvers": list})
 	})
 	return mux
 }

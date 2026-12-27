@@ -1,0 +1,1073 @@
+[
+  {
+    "id": "bjturn-0-0",
+    "request": {
+      "profile": "car",
+      "uturn": false,
+      "direction": "forward",
+      "routing": "dijkstra",
+      "max": 86400,
+      "start": {
+        "lng": 116.4312874,
+        "lat": 39.9265106
+      },
+      "destination": {
+        "lng": 116.4331619,
+        "lat": 39.9255589
+      }
+    },
+    "way_ids": [
+      0,
+      5135877,
+      170765060,
+      0
+    ],
+    "checks": [
+      {
+        "index": 2,
+        "actions": [
+          "left"
+        ],
+        "evidence": "东中街向南抵达十字口，吉市口路在正前方。朝外北街 170765060 向东，在行进方向左侧。"
+      }
+    ],
+    "entry_node": 1442,
+    "previous_node": 3675,
+    "entry_at": [
+      116.43136596679688,
+      39.925537109375
+    ]
+  },
+  {
+    "id": "bjturn-0-1",
+    "request": {
+      "profile": "car",
+      "uturn": false,
+      "direction": "forward",
+      "routing": "dijkstra",
+      "max": 86400,
+      "start": {
+        "lng": 116.4312874,
+        "lat": 39.9265106
+      },
+      "destination": {
+        "lng": 116.4287659,
+        "lat": 39.925626
+      }
+    },
+    "way_ids": [
+      0,
+      5135877,
+      170765061,
+      0
+    ],
+    "checks": [
+      {
+        "index": 2,
+        "actions": [
+          "right"
+        ],
+        "evidence": "仍从东中街向南，改上朝外北街 170765061，西偏北的单向支路在右手边。"
+      }
+    ],
+    "entry_node": 1442,
+    "previous_node": 3675,
+    "entry_at": [
+      116.43136596679688,
+      39.925537109375
+    ]
+  },
+  {
+    "id": "shturn-0-0",
+    "request": {
+      "profile": "car",
+      "uturn": false,
+      "direction": "forward",
+      "routing": "dijkstra",
+      "max": 86400,
+      "start": {
+        "lng": 121.5549095,
+        "lat": 31.2595284
+      },
+      "destination": {
+        "lng": 121.5593025,
+        "lat": 31.2581017
+      }
+    },
+    "way_ids": [
+      0,
+      74450516,
+      8621489,
+      0
+    ],
+    "checks": [
+      {
+        "index": 2,
+        "actions": [
+          "right"
+        ],
+        "evidence": "向东北沿浦东大道行驶，主路 1330708614 仍向东北。驶入往东南的居家桥路 8621489 需右转。"
+      }
+    ],
+    "entry_node": 4146,
+    "previous_node": 2463,
+    "entry_at": [
+      121.5571517944336,
+      31.260986328125
+    ]
+  },
+  {
+    "id": "shturn-0-1",
+    "request": {
+      "profile": "car",
+      "uturn": false,
+      "direction": "forward",
+      "routing": "dijkstra",
+      "max": 86400,
+      "start": {
+        "lng": 121.5549095,
+        "lat": 31.2595284
+      },
+      "destination": {
+        "lng": 121.5569054,
+        "lat": 31.2613556
+      }
+    },
+    "way_ids": [
+      0,
+      74450516,
+      1330708613,
+      0
+    ],
+    "checks": [
+      {
+        "index": 2,
+        "actions": [
+          "left"
+        ],
+        "evidence": "沿浦东大道东北行，选择朝西北的居家桥路 1330708613。另有直通的浦东大道和东南行支路。"
+      }
+    ],
+    "entry_node": 4146,
+    "previous_node": 2463,
+    "entry_at": [
+      121.5571517944336,
+      31.260986328125
+    ]
+  },
+  {
+    "id": "bjfork-0-0",
+    "request": {
+      "profile": "car",
+      "uturn": false,
+      "direction": "forward",
+      "routing": "dijkstra",
+      "max": 86400,
+      "start": {
+        "lng": 116.3495079,
+        "lat": 39.9373619
+      },
+      "destination": {
+        "lng": 116.3501236,
+        "lat": 39.9437401
+      }
+    },
+    "way_ids": [
+      0,
+      128009698,
+      8868091,
+      0
+    ],
+    "checks": [
+      {
+        "index": 2,
+        "actions": [
+          "keepLeft"
+        ],
+        "evidence": "西二环北行，两个单向 trunk 分别通往西直门北大街 8868091、北二环 51391961，前者在左。"
+      }
+    ],
+    "entry_node": 631,
+    "previous_node": 264258,
+    "entry_at": [
+      116.34937286376953,
+      39.94026565551758
+    ]
+  },
+  {
+    "id": "bjfork-0-1",
+    "request": {
+      "profile": "car",
+      "uturn": false,
+      "direction": "forward",
+      "routing": "dijkstra",
+      "max": 86400,
+      "start": {
+        "lng": 116.3495079,
+        "lat": 39.9373619
+      },
+      "destination": {
+        "lng": 116.3499954,
+        "lat": 39.9418385
+      }
+    },
+    "way_ids": [
+      0,
+      128009698,
+      51391961,
+      0
+    ],
+    "checks": [
+      {
+        "index": 2,
+        "actions": [
+          "keepRight"
+        ],
+        "evidence": "西二环北行，两条同等级单向路中，北二环 51391961 在西直门北大街东侧，应取右支。"
+      }
+    ],
+    "entry_node": 631,
+    "previous_node": 264258,
+    "entry_at": [
+      116.34937286376953,
+      39.94026565551758
+    ]
+  },
+  {
+    "id": "shfork-0-0",
+    "request": {
+      "profile": "car",
+      "uturn": false,
+      "direction": "forward",
+      "routing": "dijkstra",
+      "max": 86400,
+      "start": {
+        "lng": 121.5045738,
+        "lat": 31.237079
+      },
+      "destination": {
+        "lng": 121.5047073,
+        "lat": 31.2363846
+      }
+    },
+    "way_ids": [
+      0,
+      1123874581,
+      10211715,
+      0
+    ],
+    "checks": [
+      {
+        "index": 2,
+        "actions": [
+          "keepLeft"
+        ],
+        "evidence": "向南抵达陆家嘴环路分岔，两支同名同等级且单向，10211715 偏东为左支，10639397 偏西为右支。"
+      }
+    ],
+    "entry_node": 51248,
+    "previous_node": 51247,
+    "entry_at": [
+      121.50460052490234,
+      31.23695182800293
+    ]
+  },
+  {
+    "id": "shfork-0-1",
+    "request": {
+      "profile": "car",
+      "uturn": false,
+      "direction": "forward",
+      "routing": "dijkstra",
+      "max": 86400,
+      "start": {
+        "lng": 121.5045738,
+        "lat": 31.237079
+      },
+      "destination": {
+        "lng": 121.504586,
+        "lat": 31.2367811
+      }
+    },
+    "way_ids": [
+      0,
+      1123874581,
+      10639397,
+      0
+    ],
+    "checks": [
+      {
+        "index": 2,
+        "actions": [
+          "keepRight"
+        ],
+        "evidence": "陆家嘴环路南行，取双车道 10639397，位于单车道 10211715 的西侧即右支。"
+      }
+    ],
+    "entry_node": 51248,
+    "previous_node": 51247,
+    "entry_at": [
+      121.50460052490234,
+      31.23695182800293
+    ]
+  },
+  {
+    "id": "shfork-2-0",
+    "request": {
+      "profile": "car",
+      "uturn": false,
+      "direction": "forward",
+      "routing": "dijkstra",
+      "max": 86400,
+      "start": {
+        "lng": 121.5864883,
+        "lat": 31.1488558
+      },
+      "destination": {
+        "lng": 121.5910782,
+        "lat": 31.1492342
+      }
+    },
+    "way_ids": [
+      0,
+      10303482,
+      10592511,
+      0
+    ],
+    "checks": [
+      {
+        "index": 2,
+        "actions": [
+          "keepLeft"
+        ],
+        "evidence": "三车道匝道 10303482 向东分成两条相同等级的匝道，选左侧 10592511，destination=内环高架路，另一支 destination:ref=S3。"
+      }
+    ],
+    "entry_node": 1156459,
+    "previous_node": 8276455,
+    "entry_at": [
+      121.58918762207031,
+      31.148571014404297
+    ]
+  },
+  {
+    "id": "shfork-2-1",
+    "request": {
+      "profile": "car",
+      "uturn": false,
+      "direction": "forward",
+      "routing": "dijkstra",
+      "max": 86400,
+      "start": {
+        "lng": 121.5864883,
+        "lat": 31.1488558
+      },
+      "destination": {
+        "lng": 121.5898094,
+        "lat": 31.1481277
+      }
+    },
+    "way_ids": [
+      0,
+      10303482,
+      10592512,
+      0
+    ],
+    "checks": [
+      {
+        "index": 2,
+        "actions": [
+          "keepRight"
+        ],
+        "evidence": "同一三车道匝道的右支 10592512，destination:ref=S3。内环高架路方向在左。"
+      }
+    ],
+    "entry_node": 1156459,
+    "previous_node": 8276455,
+    "entry_at": [
+      121.58918762207031,
+      31.148571014404297
+    ]
+  },
+  {
+    "id": "bjramp-0-0",
+    "request": {
+      "profile": "car",
+      "uturn": false,
+      "direction": "forward",
+      "routing": "dijkstra",
+      "max": 86400,
+      "start": {
+        "lng": 116.3447746,
+        "lat": 40.0252003
+      },
+      "destination": {
+        "lng": 116.3456177,
+        "lat": 40.023698
+      }
+    },
+    "way_ids": [
+      0,
+      116920072,
+      22067184,
+      0
+    ],
+    "checks": [
+      {
+        "index": 2,
+        "actions": [
+          "exitRight"
+        ],
+        "evidence": "京藏高速 G6 南行，116920072 仍向前延续，右侧分出 motorway_link 22067184。"
+      }
+    ],
+    "entry_node": 6044,
+    "previous_node": 225235,
+    "entry_at": [
+      116.34541320800781,
+      40.024375915527344
+    ]
+  },
+  {
+    "id": "bjramp-0-1",
+    "request": {
+      "profile": "car",
+      "uturn": false,
+      "direction": "forward",
+      "routing": "dijkstra",
+      "max": 86400,
+      "start": {
+        "lng": 116.3447746,
+        "lat": 40.0252003
+      },
+      "destination": {
+        "lng": 116.3472122,
+        "lat": 40.022113
+      }
+    },
+    "way_ids": [
+      0,
+      116920072,
+      116920072,
+      0
+    ],
+    "checks": [
+      {
+        "index": 2,
+        "actions": [
+          "none",
+          "keepLeft"
+        ],
+        "evidence": "与京藏高速出口例相同的分流点，本次沿原 Way 116920072 行驶。允许不播报或提醒靠左保持主线。"
+      }
+    ],
+    "entry_node": 6044,
+    "previous_node": 225235,
+    "entry_at": [
+      116.34541320800781,
+      40.024375915527344
+    ]
+  },
+  {
+    "id": "bjramp-1-0",
+    "request": {
+      "profile": "car",
+      "uturn": false,
+      "direction": "forward",
+      "routing": "dijkstra",
+      "max": 86400,
+      "start": {
+        "lng": 116.5010841,
+        "lat": 40.0042488
+      },
+      "destination": {
+        "lng": 116.4952698,
+        "lat": 40.0005531
+      }
+    },
+    "way_ids": [
+      0,
+      148724112,
+      23115998,
+      0
+    ],
+    "checks": [
+      {
+        "index": 2,
+        "actions": [
+          "exitRight"
+        ],
+        "evidence": "首都机场高速 S12 西南行，148724112 继续作为主线，右侧为单车道 motorway_link 23115998。"
+      }
+    ],
+    "entry_node": 335111,
+    "previous_node": 335113,
+    "entry_at": [
+      116.49828338623047,
+      40.00170135498047
+    ]
+  },
+  {
+    "id": "shramp-1-0",
+    "request": {
+      "profile": "car",
+      "uturn": false,
+      "direction": "forward",
+      "routing": "dijkstra",
+      "max": 86400,
+      "start": {
+        "lng": 121.6437721,
+        "lat": 31.1501717
+      },
+      "destination": {
+        "lng": 121.6438087,
+        "lat": 31.1552176
+      }
+    },
+    "way_ids": [
+      0,
+      488755908,
+      10560364,
+      0
+    ],
+    "checks": [
+      {
+        "index": 2,
+        "actions": [
+          "keepRight"
+        ],
+        "evidence": "沪芦高速 S2 北行，前方分为两条双车道 motorway_link。左支 295357865 通往外环隧道 S20，目的地在右支 10560364 上。"
+      }
+    ],
+    "entry_node": 176706,
+    "previous_node": 2400846,
+    "entry_at": [
+      121.64360809326172,
+      31.154232025146484
+    ]
+  },
+  {
+    "id": "shramp-2-0",
+    "request": {
+      "profile": "car",
+      "uturn": false,
+      "direction": "forward",
+      "routing": "dijkstra",
+      "max": 86400,
+      "start": {
+        "lng": 121.3546883,
+        "lat": 31.2864496
+      },
+      "destination": {
+        "lng": 121.3547165,
+        "lat": 31.2883707
+      }
+    },
+    "way_ids": [
+      0,
+      1524575599,
+      27563446,
+      0
+    ],
+    "checks": [
+      {
+        "index": 2,
+        "actions": [
+          "exitRight"
+        ],
+        "evidence": "外环高速 S20 北行，前方主路编号 1178797813，右侧单车道 motorway_link 27563446 标有嘉定城区、中环路和 S5。"
+      }
+    ],
+    "entry_node": 3704965,
+    "previous_node": 11495269,
+    "entry_at": [
+      121.35460662841797,
+      31.2879581451416
+    ]
+  },
+  {
+    "id": "bjbend-0-0",
+    "request": {
+      "profile": "car",
+      "uturn": false,
+      "direction": "forward",
+      "routing": "dijkstra",
+      "max": 86400,
+      "start": {
+        "lng": 116.4187531,
+        "lat": 39.877261
+      },
+      "destination": {
+        "lng": 116.4196541,
+        "lat": 39.8763618
+      }
+    },
+    "way_ids": [
+      0,
+      978688278,
+      22797973,
+      0
+    ],
+    "checks": [
+      {
+        "index": 2,
+        "actions": [
+          "none"
+        ],
+        "evidence": "东四块玉南街，978688278 转入 22797973。两段同名同为 residential，第二段改为单向。除返回外只有这一个驾车方向。"
+      }
+    ],
+    "entry_node": 116024,
+    "previous_node": 6338949,
+    "entry_at": [
+      116.41874694824219,
+      39.87676239013672
+    ]
+  },
+  {
+    "id": "bjbend-1-0",
+    "request": {
+      "profile": "car",
+      "uturn": false,
+      "direction": "forward",
+      "routing": "dijkstra",
+      "max": 86400,
+      "start": {
+        "lng": 116.3367554,
+        "lat": 39.8828453
+      },
+      "destination": {
+        "lng": 116.3357697,
+        "lat": 39.8824181
+      }
+    },
+    "way_ids": [
+      0,
+      30025190,
+      1061414801,
+      0
+    ],
+    "checks": [
+      {
+        "index": 2,
+        "actions": [
+          "none"
+        ],
+        "evidence": "手帕口南街两段 30025190 与 1061414801 同名同等级，转弯处无第二个可行驶去向。"
+      }
+    ],
+    "entry_node": 575861,
+    "previous_node": 893837,
+    "entry_at": [
+      116.33662414550781,
+      39.88260269165039
+    ]
+  },
+  {
+    "id": "shbend-0-0",
+    "request": {
+      "profile": "car",
+      "uturn": false,
+      "direction": "forward",
+      "routing": "dijkstra",
+      "max": 86400,
+      "start": {
+        "lng": 121.4665085,
+        "lat": 31.2100782
+      },
+      "destination": {
+        "lng": 121.4672264,
+        "lat": 31.2099129
+      }
+    },
+    "way_ids": [
+      0,
+      72233376,
+      72233375,
+      0
+    ],
+    "checks": [
+      {
+        "index": 2,
+        "actions": [
+          "none"
+        ],
+        "evidence": "泰康路在 72233376 与 72233375 之间转向，后一段改为单向，两段同名且除回头外只能沿路行驶。"
+      }
+    ],
+    "entry_node": 132425,
+    "previous_node": 132424,
+    "entry_at": [
+      121.46717071533203,
+      31.21023941040039
+    ]
+  },
+  {
+    "id": "shround-0-1",
+    "request": {
+      "profile": "car",
+      "uturn": false,
+      "direction": "forward",
+      "routing": "dijkstra",
+      "max": 86400,
+      "start": {
+        "lng": 121.4964661,
+        "lat": 31.2409224
+      },
+      "destination": {
+        "lng": 121.4950043,
+        "lat": 31.2408175
+      }
+    },
+    "way_ids": [
+      0,
+      47279986,
+      8793738,
+      10211568,
+      0
+    ],
+    "checks": [
+      {
+        "index": 2,
+        "actions": [
+          "roundabout"
+        ],
+        "exit_number": 1,
+        "evidence": "上海陆家嘴环岛，8793738 起标有 junction=roundabout。沿行进方向逐个检查环上的出向道路，所选道路为第 1 个出口。"
+      },
+      {
+        "index": 3,
+        "actions": [
+          "exitRoundabout"
+        ],
+        "evidence": "从 8793738 驶入未标 junction=roundabout 的 10211568，在此离开环岛。"
+      }
+    ],
+    "entry_node": 1946,
+    "previous_node": 70998,
+    "entry_at": [
+      121.49620819091797,
+      31.240543365478516
+    ]
+  },
+  {
+    "id": "shround-0-2",
+    "request": {
+      "profile": "car",
+      "uturn": false,
+      "direction": "forward",
+      "routing": "dijkstra",
+      "max": 86400,
+      "start": {
+        "lng": 121.4964661,
+        "lat": 31.2409224
+      },
+      "destination": {
+        "lng": 121.4955063,
+        "lat": 31.2399218
+      }
+    },
+    "way_ids": [
+      0,
+      47279986,
+      8793738,
+      1298040459,
+      1298040457,
+      8793827,
+      0
+    ],
+    "checks": [
+      {
+        "index": 2,
+        "actions": [
+          "roundabout"
+        ],
+        "exit_number": 2,
+        "evidence": "上海陆家嘴环岛，8793738 起标有 junction=roundabout。沿行进方向逐个检查环上的出向道路，所选道路为第 2 个出口。"
+      },
+      {
+        "index": 3,
+        "actions": [
+          "none"
+        ],
+        "evidence": "1298040459 仍在同一环岛上。此处继续绕行，不单列转向。"
+      },
+      {
+        "index": 4,
+        "actions": [
+          "none"
+        ],
+        "evidence": "1298040457 仍在同一环岛上。此处继续绕行，不单列转向。"
+      },
+      {
+        "index": 5,
+        "actions": [
+          "exitRoundabout"
+        ],
+        "evidence": "从 1298040457 驶入未标 junction=roundabout 的 8793827，在此离开环岛。"
+      }
+    ],
+    "entry_node": 1946,
+    "previous_node": 70998,
+    "entry_at": [
+      121.49620819091797,
+      31.240543365478516
+    ]
+  },
+  {
+    "id": "shround-0-3",
+    "request": {
+      "profile": "car",
+      "uturn": false,
+      "direction": "forward",
+      "routing": "dijkstra",
+      "max": 86400,
+      "start": {
+        "lng": 121.4964661,
+        "lat": 31.2409224
+      },
+      "destination": {
+        "lng": 121.4961243,
+        "lat": 31.239485
+      }
+    },
+    "way_ids": [
+      0,
+      47279986,
+      8793738,
+      1298040459,
+      1298040457,
+      1108472459,
+      39874526,
+      0
+    ],
+    "checks": [
+      {
+        "index": 2,
+        "actions": [
+          "roundabout"
+        ],
+        "exit_number": 3,
+        "evidence": "上海陆家嘴环岛，8793738 起标有 junction=roundabout。沿行进方向逐个检查环上的出向道路，所选道路为第 3 个出口。"
+      },
+      {
+        "index": 3,
+        "actions": [
+          "none"
+        ],
+        "evidence": "1298040459 仍在同一环岛上。此处继续绕行，不单列转向。"
+      },
+      {
+        "index": 4,
+        "actions": [
+          "none"
+        ],
+        "evidence": "1298040457 仍在同一环岛上。此处继续绕行，不单列转向。"
+      },
+      {
+        "index": 5,
+        "actions": [
+          "none"
+        ],
+        "evidence": "1108472459 仍在同一环岛上。此处继续绕行，不单列转向。"
+      },
+      {
+        "index": 6,
+        "actions": [
+          "exitRoundabout"
+        ],
+        "evidence": "从 1108472459 驶入未标 junction=roundabout 的 39874526，在此离开环岛。"
+      }
+    ],
+    "entry_node": 1946,
+    "previous_node": 70998,
+    "entry_at": [
+      121.49620819091797,
+      31.240543365478516
+    ]
+  },
+  {
+    "id": "bjround-1-1",
+    "request": {
+      "profile": "car",
+      "uturn": false,
+      "direction": "forward",
+      "routing": "dijkstra",
+      "max": 86400,
+      "start": {
+        "lng": 116.4863464,
+        "lat": 39.8394821
+      },
+      "destination": {
+        "lng": 116.4884483,
+        "lat": 39.8349308
+      }
+    },
+    "way_ids": [
+      0,
+      164930263,
+      29380252,
+      241619183,
+      0
+    ],
+    "checks": [
+      {
+        "index": 2,
+        "actions": [
+          "roundabout"
+        ],
+        "exit_number": 1,
+        "evidence": "北京十八里店环岛，29380252 起标有 junction=roundabout。沿行进方向逐个检查环上的出向道路，所选道路为第 1 个出口。"
+      },
+      {
+        "index": 3,
+        "actions": [
+          "exitRoundabout"
+        ],
+        "evidence": "从 29380252 驶入未标 junction=roundabout 的 241619183，在此离开环岛。"
+      }
+    ],
+    "entry_node": 23316,
+    "previous_node": 841295,
+    "entry_at": [
+      116.49037170410156,
+      39.83573913574219
+    ]
+  },
+  {
+    "id": "bjround-1-2",
+    "request": {
+      "profile": "car",
+      "uturn": false,
+      "direction": "forward",
+      "routing": "dijkstra",
+      "max": 86400,
+      "start": {
+        "lng": 116.4863464,
+        "lat": 39.8394821
+      },
+      "destination": {
+        "lng": 116.4912659,
+        "lat": 39.8348537
+      }
+    },
+    "way_ids": [
+      0,
+      164930263,
+      29380252,
+      29380252,
+      29380252,
+      30052542,
+      0
+    ],
+    "checks": [
+      {
+        "index": 2,
+        "actions": [
+          "roundabout"
+        ],
+        "exit_number": 2,
+        "evidence": "北京十八里店环岛，29380252 起标有 junction=roundabout。沿行进方向逐个检查环上的出向道路，所选道路为第 2 个出口。"
+      },
+      {
+        "index": 3,
+        "actions": [
+          "none"
+        ],
+        "evidence": "29380252 仍在同一环岛上。此处继续绕行，不单列转向。"
+      },
+      {
+        "index": 4,
+        "actions": [
+          "none"
+        ],
+        "evidence": "29380252 仍在同一环岛上。此处继续绕行，不单列转向。"
+      },
+      {
+        "index": 5,
+        "actions": [
+          "exitRoundabout"
+        ],
+        "evidence": "从 29380252 驶入未标 junction=roundabout 的 30052542，在此离开环岛。"
+      }
+    ],
+    "entry_node": 23316,
+    "previous_node": 841295,
+    "entry_at": [
+      116.49037170410156,
+      39.83573913574219
+    ]
+  },
+  {
+    "id": "bjround-1-3",
+    "request": {
+      "profile": "car",
+      "uturn": false,
+      "direction": "forward",
+      "routing": "dijkstra",
+      "max": 86400,
+      "start": {
+        "lng": 116.4863464,
+        "lat": 39.8394821
+      },
+      "destination": {
+        "lng": 116.4975899,
+        "lat": 39.8355312
+      }
+    },
+    "way_ids": [
+      0,
+      164930263,
+      29380252,
+      29380252,
+      29380252,
+      241594797,
+      55894115,
+      0
+    ],
+    "checks": [
+      {
+        "index": 2,
+        "actions": [
+          "roundabout"
+        ],
+        "exit_number": 3,
+        "evidence": "北京十八里店环岛，29380252 起标有 junction=roundabout。沿行进方向逐个检查环上的出向道路，所选道路为第 3 个出口。"
+      },
+      {
+        "index": 3,
+        "actions": [
+          "none"
+        ],
+        "evidence": "29380252 仍在同一环岛上。此处继续绕行，不单列转向。"
+      },
+      {
+        "index": 4,
+        "actions": [
+          "none"
+        ],
+        "evidence": "29380252 仍在同一环岛上。此处继续绕行，不单列转向。"
+      },
+      {
+        "index": 5,
+        "actions": [
+          "none"
+        ],
+        "evidence": "241594797 仍在同一环岛上。此处继续绕行，不单列转向。"
+      },
+      {
+        "index": 6,
+        "actions": [
+          "exitRoundabout"
+        ],
+        "evidence": "从 241594797 驶入未标 junction=roundabout 的 55894115，在此离开环岛。"
+      }
+    ],
+    "entry_node": 23316,
+    "previous_node": 841295,
+    "entry_at": [
+      116.49037170410156,
+      39.83573913574219
+    ]
+  }
+]
