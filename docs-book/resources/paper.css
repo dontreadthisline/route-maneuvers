@@ -1,0 +1,72 @@
+:root {
+  --paper:#f7f2e6; --wash:#efe7d3; --ink:#2f2a1d; --dim:#6b6150; --line:#d9cfb2;
+  --red:#a63a2a; --pine:#2f6b52; --blue:#35567f;
+  --serif:"Noto Serif SC","Noto Serif CJK SC","Songti SC",STSong,SimSun,Georgia,serif;
+  --kai:"Kaiti SC",STKaiti,KaiTi,var(--serif);
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+body, #quarto-sidebar, .quarto-secondary-nav, .sidebar-navigation {
+  background:var(--paper)!important; color:var(--ink); font-family:var(--serif);
+  --bs-body-bg:var(--paper); --bs-body-color:var(--ink); --bs-border-color:var(--line);
+}
+body { font-size:17.5px; line-height:1.95; }
+::selection {background:#e8d9ae}
+main.content {min-width:0; padding-bottom:1.5rem; overflow-wrap:anywhere}
+h1,h2,h3,.sidebar-title {font-family:var(--kai);color:var(--ink);font-weight:600}
+h1.title {font-size:clamp(1.65rem,3vw,2.2rem);letter-spacing:.04em;line-height:1.45}
+#title-block-header {border-bottom:1px solid var(--line);margin-bottom:1.35rem}
+main h2 {border-bottom:1px solid var(--line);font-size:1.4rem;line-height:1.5;margin-top:2rem}
+.header-section-number,.chapter-number {color:var(--red);font-variant-numeric:tabular-nums}
+.sidebar-title:before,.seal {content:"讲义";display:inline-block;color:var(--paper);background:var(--red);padding:3px 6px;font:12px/1.4 var(--serif);letter-spacing:.12em;margin-right:8px;vertical-align:.15em}
+.sidebar-title {font-size:1.13rem}
+.sidebar-item-text,.sidebar nav[role=doc-toc] ul {line-height:1.65}
+.sidebar nav[role=doc-toc] ul>li>a.active,.sidebar .sidebar-item a.active {color:var(--red)!important;border-color:var(--red)!important}
+main a,.nav-page a {color:#7e2b1f;text-underline-offset:.22em;text-decoration-color:#ba8670}
+main a:hover,.nav-page a:hover {color:var(--red)}
+main p:first-of-type {margin-top:.75em}
+main strong {color:#234f3c}
+main code:not(.sourceCode) {background:var(--wash);color:#663226;font: .86em/1.5 var(--mono)}
+div.sourceCode,pre:not(.sourceCode) {background:#f2ecdc;border:1px solid var(--line);border-radius:0;font-size:.88em;line-height:1.65}
+pre:not(.sourceCode) {padding: .8rem}
+main .math.display {display:block;overflow:auto;max-width:100%;padding:.18em 0}
+main .katex-display {width:max-content;min-width:100%;margin:.35rem auto}
+.katex {font-size:1.06em}
+main .table {--bs-table-bg:transparent;--bs-table-color:var(--ink);font-size:.9em;line-height:1.65;font-variant-numeric:tabular-nums}
+main .table>:not(caption)>*>* {border-color:var(--line);padding:.42rem}
+main .table th {color:#234f3c}
+.plate {margin:1.65rem auto;border-block:1px solid var(--line);padding:1.2rem 0 .85rem;break-inside:avoid}
+.plate svg,.front svg {display:block;margin:auto;width:100%;max-width:550px;font:16px var(--serif);fill:var(--ink)}
+.plate figcaption {margin:.8rem 0 0;line-height:1.75;font-size:.83em;text-align:left;color:var(--dim)}
+.plate figcaption b {color:var(--red);margin-right:.7em}
+.plate label {display:block;text-align:center;cursor:pointer;color:var(--blue);font-size:.92em}
+.plate input {accent-color:var(--red);margin-right:.4em}
+.plate output {display:block;color:var(--pine);font-size:.92em;text-align:center;font-variant-numeric:tabular-nums}
+.front {text-align:center}
+.front .overline {color:var(--dim);font:.8em var(--mono);letter-spacing:.09em}
+.front .bookname {font:600 clamp(2rem,5vw,3rem)/1.5 var(--kai);letter-spacing:.12em;margin:.5em auto .1em}
+.front svg {margin:1.4rem auto}
+.front .subtitle {font-size:1.12em;color:var(--dim)}
+body:has(.front) #title-block-header,main:has(.front) h1.unnumbered {display:none}
+.syllabus {border-top:1px solid var(--line);margin:1.5rem 0}
+.syllabus a {display:grid;grid-template-columns:2.2em 1fr;align-items:baseline;text-decoration:none;border-bottom:1px solid var(--line);padding:.5rem .25em;color:var(--ink)}
+.syllabus a:hover {background:var(--wash)}
+.syllabus span {font: .82em var(--mono);color:var(--red)}
+.syllabus small {grid-column:2;color:var(--dim);line-height:1.7}
+@media(max-width:650px){
+  body{font-size:16.5px;line-height:1.88}
+  h1.title{font-size:clamp(1.29rem,6.3vw,1.58rem);letter-spacing:.02em}
+  main code:not(.sourceCode){overflow-wrap:anywhere}
+  .plate svg,.front svg {font-size:17px}
+  main h2 {font-size:1.24rem}
+  main .table {font-size:.87em}
+  .sidebar-title {font-size:1rem}
+}
+main pre code:not(.sourceCode) {background:transparent;color:var(--ink);font-size:1em}
+main p>code:not(.sourceCode) {display:inline-block;max-width:100%}
+@media(max-width:480px){
+  main .math.display .katex {font-size:.93em}
+}
+.plate select {font:inherit;background:var(--paper);color:var(--ink);border:1px solid #b7ab8a;padding:.15em .3em;max-width:100%}
+.plate :focus-visible {outline:2px solid var(--blue);outline-offset:2px}
+.plate output {margin-top:.45em;font-weight:600}
+.plate input {width:1em;height:1em;vertical-align:-.1em}

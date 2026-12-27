@@ -1,0 +1,96 @@
+# 环岛出口的顺序统计
+
+沿大羊坊路驶入十八里店环岛，车先后经过三个中间节点才驶出。若给每个中间节点都加一，入口会报第四出口。实测路线的第 4 段起点只能继续绕行。漏掉这个区别，序号就会多一。
+
+## 从入口沿行进方向看
+
+[样本 bjround-1-3](https://github.com/dontreadthisline/route-maneuvers/blob/b576b2a9a3cdb098d00e93a276804274324a7abb/benchmark/cases/cases.json)共八段，下标从 0 开始。第 2 段进入环岛，第 6 段驶入 way 55894115。图中数字标在各段的起点。沿朱线读图，先看下一段是否仍为环路，再看该处有没有向外的出路。
+
+```{=html}
+<figure class="plate" id="ring-example">
+<svg viewBox="0 0 440 350" role="img" aria-label="第2段入环，第3段有第一条出路，第4段无支路，第5段有第二条出路，第6段从第三个出口驶出">
+<g stroke="#d9cfb2" fill="none"><path d="M30 166H396M212 18V306" stroke-dasharray="4 5"/><circle cx="212" cy="166" r="113"/></g>
+<path d="M34 78V26l-6 12 6-12 6 12" fill="none" stroke="#6b6150" stroke-width="1.6"/><text x="25" y="98">北</text>
+<g stroke="#35567f" fill="none" stroke-width="3">
+<path id="ring-continuation" d="M319 113L280 58" stroke-dasharray="5 4"/>
+<path id="arm-3" d="M105 192L60 271m-1-13 1 13 11-6"/>
+<path id="arm-5" d="M274 251L336 324m-12-4 12 4-2-13"/>
+</g>
+<g stroke="#a63a2a" stroke-width="4" fill="none" stroke-linejoin="round"><path d="M97 9L144 65L108 113L100 153L105 192L134 236L165 258L199 269L238 267L274 251L303 226L322 192L327 151L319 113"/>
+<path d="M113 44L127 45L126 31M145 232L151 248L135 247M313 204L324 190L331 205"/>
+<path id="arm-6" d="M319 113L423 41m-14 1 14-1-6 13"/></g>
+<g fill="#f7f2e6" stroke="#2f6b52" stroke-width="2.5"><circle cx="144" cy="65" r="5"/><circle cx="105" cy="192" r="5"/><circle cx="199" cy="269" r="5"/><circle cx="274" cy="251" r="5"/><circle cx="319" cy="113" r="5"/></g>
+<g text-anchor="middle"><text x="196" y="59">2 · 入环</text><text x="86" y="184">3</text><text x="201" y="296">4</text><text x="266" y="234">5</text><text x="345" y="131">6</text><text x="212" y="157">十八里店环岛</text><text x="212" y="190">118 m</text><text x="62" y="296" id="exit-3" fill="#35567f">出口一</text><text x="376" y="329" id="exit-5" fill="#35567f">出口二</text><text x="362" y="41" id="exit-6" fill="#a63a2a">出口三</text></g>
+</svg>
+<label for="ring-case">回放条件
+<select id="ring-case">
+<option>原始路线</option>
+<option>删去段 3 的备选</option>
+<option>删去段 3、5 的备选</option>
+<option>再截断至段 5 末端</option>
+</select></label>
+<output for="ring-case" aria-live="polite">进入环岛，从第3个出口驶出</output>
+<figcaption><b>图 4.1</b>环行段按实测坐标作局部投影，入口和离环方向截短，蓝色支路按方位示意。选项依次修改请求副本，显示对应的服务实测文本。淡化的线段在该输入中缺失。</figcaption>
+</figure>
+<script>
+{
+ const plate = document.querySelector('#ring-example');
+ const sample = plate.querySelector('select');
+ function updateRing() {
+   const scenario = sample.selectedIndex;
+   plate.querySelector('#ring-continuation').style.opacity = scenario === 3 ? 0.14 : 1;
+   let n = 0;
+   [3, 5, 6].forEach((i, k) => {
+     const active = k >= scenario;
+     plate.querySelector('#arm-'+i).style.opacity = active ? 1 : 0.14;
+     plate.querySelector('#exit-'+i).textContent = active ? '出口' + '一二三'[n++] : '';
+   });
+   plate.querySelector('output').value = n ? '进入环岛，从第'+n+'个出口驶出' : '进入环岛';
+ }
+ sample.addEventListener('change', updateRing);
+ updateRing();
+}
+</script>
+```
+
+令 $i$ 为入环段下标，$e$ 为之后第一条非环行段的下标。若确实存在可识别的离环道路，先为所选出口预留 1。对 $i<j<e$，记 $A_j$ 为第 $j$ 段起点的备选集合，$h_j$ 为该段出向。每个节点增加的数量为
+
+$$
+c_j=\sum_{x\in A_j}
+\mathbf{1}\{\neg x.\mathrm{roundabout}\ \land\ W(h_x-h_j)>0\}.
+$$
+
+这里 $h_x$ 是备选方位，角度单位为度。右侧通行时，从环路向右分离的可通行非环行边才计入。出口号 $N=1+\sum_{j=i+1}^{e-1}c_j$。入口本身可能有别的去路，入环后没有经过它们，因此跳过 $i$。到达 $e$ 时选中的出路已计入常数项，不再枚举该处备选。
+
+## 逐段复算
+
+| 段号 | 本段出向 | 非环行备选出向 | 对计数的影响 |
+|:---:|---:|---:|:---|
+| 2 | 217.52° | 无 | 入环，预留 1 |
+| 3 | 146.99° | 209.85° | +62.86°，加 1 |
+| 4 | 77.35° | 无 | 加 0 |
+| 5 | 38.30° | 139.68° | +101.38°，加 1 |
+| 6 | 55.10° | 无 | 选定离环，停止 |
+
+第 3 段旁的出路是 241619183，第 5 段旁的是 30052542。第 6 段还可继续沿环行边 241594797 走。故有 $1+1+0+1=3$。第 5 段的间隔超过普通分岔允许的 65°，此处依然计数。环岛关注能否离开，普通分岔关注前方是否有相近的路线选择。
+
+[exitCount](https://github.com/dontreadthisline/route-maneuvers/blob/b576b2a9a3cdb098d00e93a276804274324a7abb/internal/topology/topology.go)在生成入环动作时预读后续段。以下零值表示指令中省略出口序号。
+
+```text
+n = 1
+从 i + 1 起顺序读取每段 j：
+    若 j 不是环行段：
+        若 way_id 为 0 或 node 为负：返回 0
+        返回 n
+    对 j 的每条备选 x：
+        若 x 非环行且相对 j 向右：n 加 1
+返回 0
+```
+
+## 序号为何会失真
+
+对原请求依次删去第 3、5 段的候选，保持坐标、距离和选定道路不变。服务依次报第二、第一出口。最后在第 5 段末截断，返回“进入环岛”，响应不含 `exit`。若路线一开始就在环内，首个有效段生成出发动作，也没有入环位置可报序号。
+
+算法按出边逐条累加。若一个物理出口被编码为两条可通行的平行边，就可能重复计数。遗漏禁转也可能让不可走的边参与计数。只有入向的道路应在规划阶段排除。当前实现固定检查右侧，不能直接套用于左侧通行。回放中看到序号错误，可先打印每个 $c_j$ 所对应的道路编号，判断差异出自候选还是计数逻辑。
+
+现在入口已有完整指令。接下来要保留四段环路的里程，同时避免在绕行中为每次方向变化另发提示。

@@ -1,5 +1,7 @@
 # route-maneuvers
 
+[《路线转向指引》系统设计讲义](https://dontreadthisline.github.io/route-maneuvers/) · [讲义源码](docs-book/)
+
 将按行进方向排列的 GeoJSON 路线转换成简体中文转向指令。服务只读请求体，不加载路网，不调用规划引擎。Go 1.22 以上，标准库实现。
 
 ```sh

@@ -1,0 +1,62 @@
+# 路线与路口的拓扑契约
+
+客户端已经拿到一条驾车路线。它要在高速分流处显示“靠右行驶”，同时高亮此后 112 米。仅保留起终点和折线，仍能画出这 112 米，却无法判断左边有没有同样向前的路。怎样让指引服务获得这些信息，又不必为每次请求重新查询地图？
+
+## 服务之间传递什么
+
+调用方先向 go-osr 请求路线，把响应体原样交给 `POST /api/maneuvers`。规划阶段知道车辆从哪条边到达、当前方式能走哪些路、最终取了哪一条。此时枚举其余出边，能保留路径搜索所用的道路方向与楼层条件。代价是请求变大，而且同一份路线无法直接改作其他交通方式的指引。
+
+```{=html}
+<figure class="plate">
+<svg viewBox="0 0 430 342" role="img" aria-label="规划器向调用方返回带拓扑的路线。控制器解码，应用服务在两套算法中选一种，叙述层写入中文，再由控制器返回结果">
+<g fill="#f2ecdc" stroke="#b7ab8a"><rect x="8" y="7" width="128" height="45"/><rect x="280" y="7" width="142" height="45"/><rect x="8" y="95" width="414" height="239" fill="none"/><rect x="29" y="141" width="372" height="36"/><rect x="29" y="210" width="168" height="42"/><rect x="233" y="210" width="168" height="42"/><rect x="29" y="285" width="372" height="33"/></g>
+<g stroke="#6b6150" fill="none" stroke-width="1.6"><path d="M136 30H280m-8-5 8 5-8 5M310 52V95m-5-8 5 8 5-8M215 121V141m-5-8 5 8 5-8M215 177V193H113V210m-5-8 5 8 5-8M215 193H317V210m-5-8 5 8 5-8M113 252V269H317V252M215 269V285m-5-8 5 8 5-8"/></g>
+<path d="M401 302H412V111H393V52m-5 8 5-8 5 8" stroke="#a63a2a" fill="none" stroke-width="2"/>
+<g text-anchor="middle"><text x="72" y="35">go-osr</text><text x="208" y="21">折线 + nav</text><text x="351" y="35">调用方</text><text x="264" y="79">POST</text><text x="359" y="79" fill="#a63a2a">步骤</text><text x="215" y="117">路由与 HTTP 控制器 · 限流、解码、编码</text><text x="215" y="165">services.Generate · 全程选择一种算法</text><text x="113" y="237" fill="#2f6b52">topology.Build</text><text x="317" y="237" fill="#35567f">baseline.Build</text><text x="215" y="308">narrative · 逐步填写中文</text></g>
+</svg>
+<figcaption><b>图 1.1</b>框内为指引服务。两种算法共用 Route 和 Step。控制器等整条路线处理成功后才编码响应，服务没有到规划器的回调。</figcaption>
+</figure>
+```
+
+[路由表](https://github.com/dontreadthisline/route-maneuvers/blob/b576b2a9a3cdb098d00e93a276804274324a7abb/routes/web.go)将请求交给同一个控制器。[应用服务](https://github.com/dontreadthisline/route-maneuvers/blob/b576b2a9a3cdb098d00e93a276804274324a7abb/app/services/maneuvers.go)先确定算法，后选择与之配套的中文生成函数。返回值包含 `locale`（当前为 `zh-CN`）、`algorithm` 和有序的 `maneuvers`。客户端用 `action` 选图标，用 `first` 到 `last` 取原始折线，展示 `instruction`。步骤编号与原始段号有各自的用途。
+
+## 路口记录挂在出段上
+
+输入为非空 FeatureCollection。第 $i$ 个 Feature 按行进方向排列，几何是 WGS84 LineString，坐标先经度后纬度。`properties.distance` 是本段米数。设前一有效段为 $p$，当前段为 $i$，两段的交界处有三组方向。
+
+| 读取位置 | 路口含义 |
+|:---|:---|
+| `p.nav.end_heading` | 车辆抵达时的方向 |
+| `i.nav.heading` | 规划选中的出向 |
+| `i.nav.alternatives` | 在当前段起点可以改走的其他出边 |
+
+这里省略了 `properties` 前缀。`i.nav.end_heading` 要留给**下一个**路口。若在上一段查 alternatives，取到的会是上游路口的备选项。沪芦高速样本的第 1 段恰好没有备选项，第 2 段才有左支。下面摘取第 2 段的 nav，角度保留两位，省略空字符串和部分字段。
+
+```json
+{
+  "node": 176706, "profile": "car",
+  "way_id": 10560364, "highway": "motorway_link",
+  "heading": 9.38, "end_heading": 15.20,
+  "roundabout": false,
+  "alternatives": [
+    {"way_id": 295357865, "highway": "motorway_link",
+     "heading": 350.60, "roundabout": false}
+  ]
+}
+```
+
+`node` 是提取包内的节点下标，更新路网后可能改变。核对真实位置宜同时保存坐标和道路序列。`way_id` 指 OSM 道路，`highway` 表示类别，`name` 和 `ref` 分别提供名称与编号，`destination` 提供路牌去向。`roundabout` 标记环行边。`profile` 影响驾车专用规则。
+
+## 哪些出边会留下
+
+[go-osr 的 alternatives](https://github.com/dontreadthisline/go-osr/blob/017aff0e8af2292c42df164f5dcfd50b61ef633b/internal/routing/navigation.go)遍历节点关联的道路位置，对每个位置分别检查两个方向。越过道路端点、方向不通、下一节点不可达或楼层不通的候选会被排除。再排除选定出边与沿原路返回的方向。实现用折线中的绝对位置和方向区分两条边，同一条 way 在自交处可以出现多次。
+
+首尾接驳有两种编号。外层 `osm_way_id` 为 0 时，实际匹配到的道路仍可能写在 `nav.way_id`。沪芦高速末段外层为 0，内层为 1208851432，仍在匝道上。若只看外层编号，会把这 13 米当作离开路网的接驳。
+
+## 校验能保证到哪一步
+
+[路线类型](https://github.com/dontreadthisline/route-maneuvers/blob/b576b2a9a3cdb098d00e93a276804274324a7abb/internal/route/route.go)与[拓扑构建器](https://github.com/dontreadthisline/route-maneuvers/blob/b576b2a9a3cdb098d00e93a276804274324a7abb/internal/topology/topology.go)检查段类型、非空坐标、前两维非空且在经纬度范围内，要求每段距离在 $[0,10^8]$ 米内。相邻端点局部距离超过 3 米则拒绝。服务直接累计所给米数，未验证其与几何长度相等。生产者仍应给 LineString 至少两个点，当前检查只要求非空。
+
+拓扑模式先检查每段 nav，包括随后可能跳过的零长段。方位须在 $[0,360]$ 度内，主边的 nav 编号不能为负，外层编号非零时内层不能为零。非零编号是否相等、备选项是否漏列、禁转是否完整，都无法据此确认。Go 的数值字段缺失会得到零值，恰好正北也是 0°。缺少 alternatives 与空数组在判别时同样表示没有备选。
+
+因此，遇到分流提示缺失，先检查出段中的候选和交通方式，再检查[相对转角](02-bearing.qmd)。单凭一次成功响应无法证明道路信息齐全。

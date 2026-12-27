@@ -1,0 +1,35 @@
+project:
+  type: book
+  output-dir: book
+  resources: [resources]
+lang: zh
+book:
+  title: "路线转向指引"
+  description: "route-maneuvers 系统设计讲义。从沪芦高速双匝道与十八里店环岛的行车路线，推导分支判别、出口计数与中文指令生成。"
+  page-navigation: true
+  sidebar:
+    title: "路线转向指引"
+    style: floating
+    search: true
+  chapters:
+    - index.qmd
+    - 01-contract.qmd
+    - 02-bearing.qmd
+    - 03-fork.qmd
+    - 04-ring.qmd
+    - 05-combine.qmd
+    - 06-delivery.qmd
+    - 07-odin.qmd
+    - 08-replay.qmd
+format:
+  html:
+    theme: cosmo
+    css: resources/paper.css
+    toc: true
+    toc-title: 本讲目录
+    toc-depth: 2
+    number-depth: 2
+    code-copy: true
+    html-math-method:
+      method: katex
+      url: "resources/libs/katex/"

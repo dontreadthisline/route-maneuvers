@@ -1,0 +1,92 @@
+# 道路回放与实验边界
+
+“靠右行驶”若晚到下一个路口才出现，全文搜索仍能找到这句话。要验收分流提示，检查必须落在指定的原始段起点。要验收环岛，还得检查入口的序号，以及绕行途中哪些位置应该安静。
+
+## 从 75 个请求到 40 个检查点
+
+下列统计来自仓库的 [2026 年 12 月 27 日回放](https://github.com/dontreadthisline/route-maneuvers/blob/b576b2a9a3cdb098d00e93a276804274324a7abb/benchmark/README.md)。规划器为 go-osr `f66670a`。本书另外用 go-osr `017aff0` 和指引服务 `b576b2a` 重放了沪芦、京藏和十八里店三例，用于逐段核算和修改输入的对照。后一次在半核 CPU 配额、单 Go 执行线程下串行运行，未用来更新下表延时。
+
+```{=html}
+<figure class="plate">
+<svg viewBox="0 0 430 234" role="img" aria-label="24条标注路线进入40项语义检查，51条附加请求有5条规划失败，余下46条和标注路线共70条作结构检查和计时">
+<g fill="#f2ecdc" stroke="#b7ab8a"><rect x="6" y="9" width="183" height="45"/><rect x="241" y="9" width="183" height="45"/><rect x="6" y="173" width="183" height="49"/><rect x="218" y="173" width="206" height="49"/></g>
+<g fill="none" stroke-width="2"><path d="M70 54V173m-5-8 5 8 5-8M136 54V139H296V173m-5-8 5 8 5-8M367 54V173m-5-8 5 8 5-8" stroke="#2f6b52"/><path d="M300 54V88H250m8-5-8 5 8 5" stroke="#a63a2a"/></g>
+<g text-anchor="middle"><text x="97" y="37">24 条标注路线</text><text x="332" y="37">51 个附加请求</text><text x="196" y="93" fill="#a63a2a">5 条超限</text><text x="212" y="129">24</text><text x="391" y="129">46</text><text x="97" y="204">40 项动作检查</text><text x="321" y="204">70 条结构检查与计时</text></g>
+</svg>
+<figcaption><b>图 8.1</b>两个分母。标注路线同时参与结构检查和计时。5 条失败发生在规划阶段，指引服务没有收到这些路线。</figcaption>
+</figure>
+```
+
+[24 条驾车短路线](https://github.com/dontreadthisline/route-maneuvers/blob/b576b2a9a3cdb098d00e93a276804274324a7abb/benchmark/cases/README.md)取自北京和上海，包含 4 条普通转弯、7 条分岔、4 条高速分流、3 条自然弯和 6 条环岛路线。每条有预先标注的道路编号序列与检查点，脚本先比对完整 `way_ids`，包括首尾的 0。路网一旦改变了走法，旧段号就需要重新核对。
+
+[另 51 个请求](https://github.com/dontreadthisline/route-maneuvers/blob/b576b2a9a3cdb098d00e93a276804274324a7abb/benchmark/sample.json)覆盖北京、上海、深圳，按四档距离、两个方向、汽车与自行车组合得到 48 个，再加天通苑三种方式。北京和深圳有 [5 个请求](https://github.com/dontreadthisline/route-maneuvers/blob/b576b2a9a3cdb098d00e93a276804274324a7abb/benchmark/results/failures.json)触及 25 万次规划展开上限。排除它们后，[70 条路线](https://github.com/dontreadthisline/route-maneuvers/blob/b576b2a9a3cdb098d00e93a276804274324a7abb/benchmark/results/routes.csv)合计 3,593 段、349,415 米。
+
+## 怎样算通过
+
+在返回列表中查 `first == index` 的步骤，查不到记作 `none`。动作必须属于标注允许的集合，若标了 `exit_number`，还必须匹配 `exit`。例如十八里店第三出口一条路线有五项检查，依次要求段 2 入环且序号为 3，段 3、4、5 均无新动作，段 6 离环。出口序号没有另算一项。
+
+| 按预期动作分组 | 项数 | 基线通过 | 拓扑通过 |
+|:---|---:|---:|---:|
+| 普通左转或右转 | 4 | 4 | 4 |
+| 靠左或靠右 | 7 | 0 | 7 |
+| 右侧高速出口 | 3 | 0 | 3 |
+| 必须静默 | 13 | 6 | 13 |
+| 静默或靠左均可 | 1 | 1 | 1 |
+| 入环且序号正确 | 6 | 0 | 6 |
+| 离环 | 6 | 0 | 6 |
+| 合计 | 40 | 11 | 40 |
+
+[检查明细](https://github.com/dontreadthisline/route-maneuvers/blob/b576b2a9a3cdb098d00e93a276804274324a7abb/benchmark/results/checks.csv)中的 `bjramp-0-1` 是允许两种动作的一项。京藏高速保持主线时，两套算法都没有另起动作。沪芦样本 `shramp-1-0` 则要求段 2 起报靠右，基线静默，未通过。若仅用“少说几步”作为目标，这两种情况就无法区分。
+
+**40/40 的适用范围是这批标注的动作与出口。** 同一路口多次出现，环岛一条路线贡献多项。样本刻意挑了容易混淆的路口，基线又缺少若干动作类型。开发中还根据沪芦高速样本修订过规则。这组数据适合作回归检查，无法估计未见路口的准确率、中文可懂度、语音提前量或车道选择质量。
+
+## 里程、稳定性与 HTTP 时间
+
+[compare.py](https://github.com/dontreadthisline/route-maneuvers/blob/b576b2a9a3cdb098d00e93a276804274324a7abb/benchmark/compare.py) 每条路线只规划一次，用相同响应字节调用默认接口和显式基线，检查返回的算法名。预热时核对末步为到达、距离和相等、展开后的原始下标恰好完整覆盖。重复时逐项比对步骤是否与预热相同。70 条路线的总步骤数含出发与到达，基线为 943，拓扑为 836。少了 107 步，这个差值本身不能判断提示是否恰当。
+
+每种算法先预热一次，再按轮次交替先后，复用 HTTP 连接。时间从发起指引请求到读完响应体，包括服务端 JSON 处理，排除规划、客户端解码和绘制。本机两个服务各限一个 Go 执行线程。代理组另含局域网和转发时间，不能把一组的时间当成另一组的纯计算成本。
+
+表中次数为 HTTP 请求数，P50 和 P95 的单位均为毫秒。
+
+| 环境与算法 | 次数 | P50 | P95 |
+|:---|---:|---:|---:|
+| 本机 · 基线 | 700 | 0.1612 | 0.9175 |
+| 本机 · 拓扑 | 700 | 0.1605 | 0.8195 |
+| 代理 · 基线 | 70 | 9.5423 | 26.2151 |
+| 代理 · 拓扑 | 70 | 9.9893 | 28.0153 |
+
+[本机明细](https://github.com/dontreadthisline/route-maneuvers/blob/b576b2a9a3cdb098d00e93a276804274324a7abb/benchmark/results/timing.csv)每条路线每种算法测 10 次，[代理明细](https://github.com/dontreadthisline/route-maneuvers/blob/b576b2a9a3cdb098d00e93a276804274324a7abb/benchmark/results/suse-http.csv)各测 1 次。令 $t_{(1)}\le\cdots\le t_{(n)}$ 为同组升序毫秒数，分位数取 $t_{(\lceil pn\rceil)}$。本机 P95 是第 665 个值，代理 P95 是第 67 个值。两组中位数的相对顺序不同，网络波动和路线长度的影响尚未隔离，不能据此断言某一算法更快。
+
+## 在本地复核
+
+在项目根目录，用 Python 标准库即可从已发布的 CSV 复算主要数字，无需路网。
+
+```python
+import csv, math
+from pathlib import Path
+
+root = Path("benchmark/results")
+def read(name):
+    with (root / name).open(encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+checks = read("checks.csv")
+for alg in ("baseline", "topology"):
+    ok = sum(int(r[alg + "_ok"]) for r in checks)
+    print(alg, ok, len(checks))
+    for name in ("timing.csv", "suse-http.csv"):
+        t = sorted(float(r["ms"]) for r in read(name)
+                   if r["algorithm"] == alg)
+        print(name, len(t),
+              *[t[math.ceil(p * len(t)) - 1] for p in (.5, .95)])
+```
+
+若要复查动作本身，按[回放说明](https://github.com/dontreadthisline/route-maneuvers/blob/b576b2a9a3cdb098d00e93a276804274324a7abb/benchmark/README.md)准备同版路网与导航属性，启动两个服务。下面命令把结果写入新的报告目录，保留仓库中的原始表。
+
+```sh
+python3 benchmark/compare.py --repeat 10 --out replay-report
+```
+
+复查单个分岔可从 [cases.json](https://github.com/dontreadthisline/route-maneuvers/blob/b576b2a9a3cdb098d00e93a276804274324a7abb/benchmark/cases/cases.json) 取对应 `request` 交给规划器。先核对道路序列，再检查路口前一段的终向和本段备选，最后对照动作、覆盖范围与文字。若道路序列没有变化，候选属性仍可能改变。保留失败时的完整请求副本有助于区分数据变化、判别错误和中文模板错误。
+
+[返回封面](index.qmd)　·　[路线规划讲义](https://dontreadthisline.github.io/go-osr/)　·　[地图书架](https://dontreadthisline.github.io/map/)
