@@ -1,11 +1,40 @@
-package main
+package narrative
 
 import (
 	"fmt"
+	"math"
 	"strings"
+
+	"route-maneuvers/internal/route"
 )
 
-func narrate(m instruction, heading float64) string {
+var phrases = map[string]string{
+	"left": "左转", "right": "右转", "slightLeft": "向左前方行进", "slightRight": "向右前方行进",
+	"sharpLeft": "向左急转", "sharpRight": "向右急转", "straight": "直行", "uturn": "掉头",
+	"arrive": "到达终点", "approach": "前往终点附近",
+}
+
+func describe(action, road string, heading float64) string {
+	if action == "depart" {
+		compass := [...]string{"北", "东北", "东", "东南", "南", "西南", "西", "西北"}
+		prefix := ""
+		if road != "" {
+			prefix = "沿" + road
+		}
+		return prefix + "向" + compass[int(math.Round(heading/45))%8] + "出发"
+	}
+	if road != "" && action != "approach" {
+		return phrases[action] + "进入" + road
+	}
+	return phrases[action]
+}
+
+// Baseline retains the road name on U-turns, unlike topology guidance.
+func Baseline(m route.Step) string {
+	return describe(m.Action, m.Road, m.Heading)
+}
+
+func Topology(m route.Step) string {
 	road := m.Road
 	into := ""
 	if road != "" {
@@ -51,5 +80,5 @@ func narrate(m instruction, heading float64) string {
 	case "approach":
 		return "前往终点附近"
 	}
-	return describe(m.Action, road, heading)
+	return describe(m.Action, road, m.Heading)
 }
