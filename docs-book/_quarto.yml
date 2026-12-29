@@ -1,35 +1,31 @@
+lang: zh-CN
 project:
   type: book
   output-dir: book
-  resources: [resources]
-lang: zh
+  resources: [resources, landing.html]
 book:
   title: "路线转向指引"
-  description: "route-maneuvers 系统设计讲义。从沪芦高速双匝道与十八里店环岛的行车路线，推导分支判别、出口计数与中文指令生成。"
+  subtitle: "route-maneuvers · 路口判别与中文指令生成"
+  description: "给定行驶路线和沿途可选道路，判断何处需要提示，怎样描述该走的方向。"
   page-navigation: true
-  sidebar:
-    title: "路线转向指引"
-    style: floating
-    search: true
   chapters:
     - index.qmd
-    - 01-contract.qmd
+    - problem.qmd
     - 02-bearing.qmd
+    - baseline.qmd
+    - 01-contract.qmd
     - 03-fork.qmd
     - 04-ring.qmd
     - 05-combine.qmd
-    - 06-delivery.qmd
     - 07-odin.qmd
+    - architecture.qmd
+    - 06-delivery.qmd
     - 08-replay.qmd
 format:
-  html:
-    theme: cosmo
-    css: resources/paper.css
-    toc: true
-    toc-title: 本讲目录
-    toc-depth: 2
-    number-depth: 2
+  indigo-atlas-html:
+    toc-title: "本章目录"
     code-copy: true
+    include-in-header: [back-to-landing.html, theme-override.html]
     html-math-method:
       method: katex
       url: "resources/libs/katex/"

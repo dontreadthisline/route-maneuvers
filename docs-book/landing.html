@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>路线转向指引 · route-maneuvers</title>
+<meta name="description" content="依据行经的道路和沿途的选择，确定转向位置、行驶动作和中文提示。">
+<style>
+:root {
+  --ink: #1c2b2d; --dim: #5f7072; --faint: #9aa8a9;
+  --accent: #0e6b5c; --accent-deep: #0a5246; --signal: #c2410c;
+  --panel: #eef4f2; --border: rgba(14,107,92,.18);
+  --paper: #faf9f6;
+  --serif: "Noto Serif SC","Songti SC","STSong",Georgia,serif;
+  --kai: "Kaiti SC","STKaiti",KaiTi,"Xingkai SC",serif;
+  --sans: -apple-system,"PingFang SC","Noto Sans SC",sans-serif;
+  --mono: ui-monospace,"SF Mono",Menlo,monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.9; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 28px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-deep); }
+
+/* ---------- nav ---------- */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+  background: rgba(250,249,246,.93); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border); }
+nav .bar { max-width: 1000px; margin: 0 auto; padding: 12px 28px;
+  display: flex; align-items: baseline; gap: 18px; }
+nav .brand { font-family: var(--kai); font-size: 21px; color: var(--ink); }
+nav .brand b { color: var(--accent); font-weight: 600; }
+nav .links { margin-left: auto; display: flex; gap: 22px; font-size: 13.5px; }
+nav .links a { color: var(--dim); }
+nav .links a:hover { color: var(--accent); }
+
+.cta-link { font-family: var(--serif); font-style: italic; font-size: 18px;
+  color: var(--ink); border-bottom: 1px solid transparent; padding-bottom: 2px;
+  transition: border-color .2s, color .2s; }
+.cta-link:hover { border-bottom-color: transparent; color: var(--accent-deep); }
+.cta-link .arr { font-style: normal; font-family: var(--mono);
+  font-size: 14px; margin-left: 5px; color: var(--accent); }
+
+.chapters { padding: 110px 0 90px; }
+.route { margin: 0 auto; width: 100%; max-width: 780px; display: block; }
+.chap-list { max-width: 720px; margin: 30px auto 0; }
+.chap { display: flex; align-items: baseline; gap: 20px;
+  padding: 15px 10px; border-bottom: 1px solid var(--border);
+  transition: background .18s, padding-left .18s; }
+.chap:hover { background: var(--panel); padding-left: 22px; }
+.chap .no { font: 600 13px var(--mono); color: var(--signal);
+  letter-spacing: 1.5px; min-width: 54px; }
+.chap .t { font-family: var(--serif); font-size: 19px; font-weight: 600; }
+.chap .d { margin-left: auto; color: var(--faint); font-size: 13px;
+  text-align: right; }
+.chap a { color: inherit; display: flex; gap: 20px; align-items: baseline;
+  width: 100%; }
+
+.chapters h2 {font:600 33px var(--serif);text-align:center;margin-bottom:14px}
+/* ---------- footer ---------- */
+footer { border-top: 1px solid var(--border); padding: 34px 0 46px; }
+footer .wrap { display: flex; gap: 26px; flex-wrap: wrap; font-size: 13.5px;
+  color: var(--dim); }
+footer .sp { margin-left: auto; font-family: var(--kai); color: var(--faint); }
+
+@media(max-width:620px){.chap .d,nav .links a:last-child{display:none}.chap{gap:8px}.chap .t{font-size:16px}}
+
+.folio{display:grid;grid-template-columns:1fr 1.14fr;gap:48px;align-items:center;padding:105px 32px 56px}
+.folio h1{font:500 clamp(32px,4.3vw,58px)/1.5 var(--kai);margin:20px 0}
+.folio .tag{font:13px var(--mono);letter-spacing:.12em;color:var(--accent)}
+.folio p{text-wrap:pretty;font:18px/2 var(--serif);margin-bottom:24px}
+.folio .field{width:100%;min-width:0;margin:0}
+.folio .jump{display:flex;flex-wrap:wrap;gap:18px}
+.chapters{padding:64px 24px}.chap .d{color:var(--dim)}
+@media(max-width:840px){.folio{grid-template-columns:1fr;gap:26px;padding:85px 20px 0}.folio h1{margin:10px 0}.folio p{font-size:16px}.folio .field svg{max-height:330px}}
+.folio h1,.chap .t,nav .brand{font-family:var(--serif)}.folio h1{font-weight:650;letter-spacing:.035em}.folio figure{min-width:0}.folio figcaption{font:14px/1.8 var(--serif);color:var(--dim);margin:12px 10px}.folio svg{display:block;width:100%}.folio{gap:32px}.chap .t{font-weight:600}.chap .no{font-family:var(--mono)}@media(max-width:620px){.chap .t{font-size:15px}.folio p{margin-bottom:14px}.folio figure{max-width:460px;margin:auto}}
+</style>
+
+
+
+</head>
+<body>
+<nav><div class="bar"><a class="brand" href="https://dontreadthisline.github.io/map/">地图讲义</a><div class="links"><a href="book.html">概述</a><a href="#chapters">目录</a><a href="https://github.com/dontreadthisline/route-maneuvers">GitHub</a></div></div></nav>
+<main><section class="folio wrap"><div><div class="tag">ROUTE MANEUVERS　/　算法与系统设计</div>
+<h1>路线转向指引</h1>
+<p>车头向右偏了 12°，导航为何提示靠左？</p>
+<p>车头的偏转要与来路比较。判断走哪一支，还得看旁边有哪些路。沿一条给定的路线，逐个分析分岔、高速出口和环岛，确定何处需要提示、怎样说明行驶方向。</p>
+<div class="jump"><a class="cta-link" href="book.html">阅读概述 →</a><a class="cta-link" href="03-fork.html">分岔判别 →</a><a class="cta-link" href="06-delivery.html">路线回放 →</a></div></div>
+<figure><svg viewBox="0 0 460 320" role="img" aria-labelledby="fork-title">
+<title id="fork-title">车辆由南向北，规划选中向右偏十二度的道路，另一条可通行道路向右偏三十度。</title>
+<rect x="1" y="1" width="458" height="318" rx="3" fill="#f5f2e8" stroke="#d7ceb9"/>
+<path d="M166 14V300" stroke="#887f72" stroke-width="1.4" stroke-dasharray="5 5"/>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M166 217L269 38m-14 7 14-7 1 15" stroke="#455ca3" stroke-width="4"/>
+<path d="M166 299V217L209 15m-10 10 10-10 5 14M159 267l7-12 7 12" stroke="#b1472c" stroke-width="4"/>
+<path d="M166 77A140 140 0 0 1 195.1 80.1M186 123A96 96 0 0 1 214 134" stroke="#166b54" stroke-width="2"/>
+<path d="M116 65H166M175 81L128 108H90M205 129H292M204 37L125 30H94M254 75H315" stroke="#8d968c" stroke-width="1.5"/>
+</g><circle cx="166" cy="217" r="6" fill="#302f28"/>
+<g font-size="16" fill="#352e23" text-anchor="middle"><text x="83" y="70">正北</text><text x="67" y="114">12°</text><text x="334" y="134">相隔 18°</text><text x="65" y="35" fill="#b1472c">左支</text><text x="365" y="80" fill="#455ca3">备选右支</text><text x="117" y="279">来路</text><text x="307" y="235" fill="#166b54" font-size="23">靠左行驶</text></g>
+</svg><figcaption>车辆向北驶入路口。两条出路都向右偏，红色道路偏转 12°，蓝色道路偏转 30°。规划选中红色道路，它是两条路中的左支。</figcaption></figure>
+</section>
+<section class="chapters wrap" id="chapters"><h2>目录</h2><div class="chap-list">
+<a href="problem.html"><div class="chap"><span class="no">01</span><span class="t">行驶路线与转向决策</span><span class="d">出路集合与动作位置</span></div></a>
+<a href="02-bearing.html"><div class="chap"><span class="no">02</span><span class="t">端点方位与相对转角</span><span class="d">取样距离与方向归一化</span></div></a>
+<a href="baseline.html"><div class="chap"><span class="no">03</span><span class="t">转角分类与几何基线</span><span class="d">几何基线与判别阈值</span></div></a>
+<a href="01-contract.html"><div class="chap"><span class="no">04</span><span class="t">路口拓扑与道路属性</span><span class="d">可通行方向与候选枚举</span></div></a>
+<a href="03-fork.html"><div class="chap"><span class="no">05</span><span class="t">高速出口与分岔判别</span><span class="d">道路等级与分支选择</span></div></a>
+<a href="04-ring.html"><div class="chap"><span class="no">06</span><span class="t">环岛出口序号的计算</span><span class="d">沿环路预读与计数</span></div></a>
+<a href="05-combine.html"><div class="chap"><span class="no">07</span><span class="t">动作归并与里程守恒</span><span class="d">顺序扫描与区间覆盖</span></div></a>
+<a href="07-odin.html"><div class="chap"><span class="no">08</span><span class="t">与 Odin 的实现比较</span><span class="d">候选构造与后处理</span></div></a>
+<a href="architecture.html"><div class="chap"><span class="no">09</span><span class="t">指引服务的系统设计</span><span class="d">数据边界与请求隔离</span></div></a>
+<a href="06-delivery.html"><div class="chap"><span class="no">10</span><span class="t">接口与中文指令生成</span><span class="d">定位进度与样本回放</span></div></a>
+<a href="08-replay.html"><div class="chap"><span class="no">11</span><span class="t">路线回放与算法评估</span><span class="d">三城实验与回归检查</span></div></a>
+</div></section></main><footer><div class="wrap"><a href="https://dontreadthisline.github.io/map/">返回地图</a><span class="sp">路线转向指引</span></div></footer></body></html>

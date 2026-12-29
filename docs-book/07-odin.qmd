@@ -1,47 +1,59 @@
-# 与 Odin 的实现比较
+# 与 Odin 的实现比较 {#与-odin-的实现比较}
 
-一个路口在两套实现中都属于 11° 的小角度右偏。能否因此预期两边都报告斜转？要回答这个问题，先查普通角度分类之前有哪些判别，再看产生的动作是否会在后续处理时被合并。
+把十八里店环岛的入口和出口合成一条指令，驾驶员仍然可以听到“从第3个出口驶出”。但若客户端想高亮环内 118 米和离环后的 574 米，它还得知道这两段的分界。一个动作保存到哪一步、何时允许合并，会直接改变返回给调用方的数据。
 
-本讲对照 [Valhalla f3c53616](https://github.com/valhalla/valhalla/tree/f3c53616f3c61b2a2f3101f6884f6c33839c05b8/src/odin) 和 [route-maneuvers b576b2a](https://github.com/dontreadthisline/route-maneuvers/blob/b576b2a9a3cdb098d00e93a276804274324a7abb/internal/topology/decision.go)。比较依据是链接所指的代码。道路回放只运行 Go 的两种算法，下文没有 Odin 在北京或上海的实测输出。
+本章对照 [Valhalla 的 Odin 模块](https://github.com/valhalla/valhalla/tree/f3c53616f3c61b2a2f3101f6884f6c33839c05b8/src/odin)与 [Go 实现](https://github.com/dontreadthisline/route-maneuvers/blob/b576b2a9a3cdb098d00e93a276804274324a7abb/internal/topology/topology.go)。以下比较依据源码。随书道路实验运行 Go 的几何基线和拓扑算法，未运行 Valhalla。
 
-## 动作边界在何时确定
+## 动作边界的确定时机 {#动作边界在何时确定}
 
 ```{=html}
 <figure class="plate">
 <svg viewBox="0 0 432 296" role="img" aria-label="Odin 从终点反向构造候选，再执行合并及后处理。Go 从起点顺序扫描，在当前路口决定是否扩展前一步">
 <g text-anchor="middle">
-<text x="104" y="21" fill="#35567f">Odin · TripLeg</text><text x="328" y="21" fill="#2f6b52">Go · Feature 列表</text>
+<text x="104" y="21" fill="#455ca3">Odin · TripLeg</text><text x="328" y="21" fill="#096456">Go · Feature 列表</text>
 <g stroke="#b7ab8a" fill="#f2ecdc"><rect x="5" y="38" width="198" height="42"/><rect x="229" y="38" width="198" height="42"/><rect x="5" y="107" width="198" height="42"/><rect x="229" y="107" width="198" height="42"/><rect x="5" y="176" width="198" height="42"/><rect x="229" y="176" width="198" height="42"/><rect x="5" y="245" width="198" height="42"/><rect x="229" y="245" width="198" height="42"/></g>
-<g stroke="#35567f" fill="none" stroke-width="1.8"><path d="M104 80V107m-5-8 5 8 5-8M104 149V176m-5-8 5 8 5-8M104 218V245m-5-8 5 8 5-8"/></g>
-<g stroke="#2f6b52" fill="none" stroke-width="1.8"><path d="M328 80V107m-5-8 5 8 5-8M328 149V176m-5-8 5 8 5-8M328 218V245m-5-8 5 8 5-8"/></g>
+<g stroke="#455ca3" fill="none" stroke-width="1.8"><path d="M104 80V107m-5-8 5 8 5-8M104 149V176m-5-8 5 8 5-8M104 218V245m-5-8 5 8 5-8"/></g>
+<g stroke="#096456" fill="none" stroke-width="1.8"><path d="M328 80V107m-5-8 5 8 5-8M328 149V176m-5-8 5 8 5-8M328 218V245m-5-8 5 8 5-8"/></g>
 <text x="104" y="65">Produce · 从终点回溯</text><text x="104" y="134">Combine · 合并动作</text><text x="104" y="203">标志、环岛与车道等</text><text x="104" y="272">NarrativeBuilder</text>
 <text x="328" y="65">预检全程拓扑</text><text x="328" y="134">从起点逐路口判别</text><text x="328" y="203">新建或扩展当前步骤</text><text x="328" y="272">生成一条中文指令 / 步</text>
 </g>
 </svg>
-<figcaption><b>图 7.1</b>两条处理路径的主要阶段。Go 右列中间两格对每个有效段重复执行，遇到入环时额外预读。左列省略了若干后处理步骤。</figcaption>
+<figcaption><b>图 8.1</b>两条处理路径的主要阶段。Go 右列中间两格对每个有效段重复执行，遇到入环时额外预读。左列省略了若干后处理步骤。</figcaption>
 </figure>
 ```
 
-Odin 的 [Produce](https://github.com/valhalla/valhalla/blob/f3c53616f3c61b2a2f3101f6884f6c33839c05b8/src/odin/maneuversbuilder.cc#L204) 先构造到达动作，从末节点往前遍历，把沿途信息加入候选动作。[Build](https://github.com/valhalla/valhalla/blob/f3c53616f3c61b2a2f3101f6884f6c33839c05b8/src/odin/maneuversbuilder.cc#L91) 接着调用 Combine，统计并整理标志，确认动作类别，处理环岛、道路延续、内部路口位置、短匝道、汇入和车道。先后次序有实际影响。若转弯位置后移，需要按新位置选择有效车道。
+Odin 的 [Produce](https://github.com/valhalla/valhalla/blob/f3c53616f3c61b2a2f3101f6884f6c33839c05b8/src/odin/maneuversbuilder.cc#L204)先构造到达动作，再沿 TripLeg 向起点回溯。向前吸收路段时，终点一侧的候选动作已经存在。随后 [Build](https://github.com/valhalla/valhalla/blob/f3c53616f3c61b2a2f3101f6884f6c33839c05b8/src/odin/maneuversbuilder.cc#L91) 调用 Combine 合并动作，统计连续出口标志并排序，确认动作类别，处理环岛、沿原路行驶的属性和内部路口等情况。
 
-Go 的 [topology.Build](https://github.com/dontreadthisline/route-maneuvers/blob/b576b2a9a3cdb098d00e93a276804274324a7abb/internal/topology/topology.go) 从起点出发。路口判定返回空动作就更新末步里程与右端下标。若新建动作，之前的边界通常已经确定。这样能直接保留原始段范围。遇到短距离内连续的内部连接道时，缺少后续全局整理，可能出现相邻的多条提示。
+这个次序有数据依赖。假定一次左转需要穿过中央分隔带，规划路线可能先进入一条短连接道，再转入目标道路。给用户的转向位置若从后一处移到前一处，应该激活的车道也可能改变。Odin 先调整内部路口的动作位置，再合并部分短匝道分岔和汇入，最后处理转向车道。
 
-## 同一转角表，不同的候选条件
+Go 在起点一侧保存尚可延长的末步，遇到新动作时直接确定前一步的末段。入环是需要预读后续道路的特例。这样用段号就可以还原步骤覆盖的折线。代价是遇到很短的连续转向时，后一个动作出现后不会再检查前两个动作是否应该合并。
 
-Valhalla 的 [baldr 转角表](https://github.com/valhalla/valhalla/blob/f3c53616f3c61b2a2f3101f6884f6c33839c05b8/src/baldr/turn.cc#L18) 接收整数转角并按 360 取模。右侧 11–44° 为斜转，左侧对应 316–349°。160–200° 为反向。Go 的 `regular` 对带符号差的绝对值取整后使用对称区间。例如 330° 对应 −30°，两表都给出向左前方。输入取样、舍入时机与是否执行到这张表需要另查。
+## 分岔的输入与条件 {#同一转角表不同的候选条件}
 
-Odin 的 [IsFork](https://github.com/valhalla/valhalla/blob/f3c53616f3c61b2a2f3101f6884f6c33839c05b8/src/odin/maneuversbuilder.cc#L2563) 先限制相交边数量为一或二，再分条件检查节点分岔标志、前向通行性、高速属性和道路等级等。[左右计数](https://github.com/valhalla/valhalla/blob/f3c53616f3c61b2a2f3101f6884f6c33839c05b8/src/odin/enhancedtrippath.cc#L1390) 把选定方向和其他方向都换算到来向下，分开记录左右、相似方向、按出行方式允许驶出等计数。
+先固定转角。Valhalla 的 [Turn::GetType](https://github.com/valhalla/valhalla/blob/f3c53616f3c61b2a2f3101f6884f6c33839c05b8/src/baldr/turn.cc#L18)按整数转角分类，右侧的 11° 至 44° 与左侧的 316° 至 349° 对应斜转。Go 对有符号角差的绝对值取整。给定同一个整数角 330°，在 Go 中用 $-30^\circ$ 表示，两张表都会给出向左前方行进。
 
-Go 收到的 `alternatives` 已经由上游过滤。这里不再按相交边总数设上限，直接以入向窗口和相对所选道路的角距筛选，最后只保留左右是否有竞争等状态。比如有三条备选时，Odin 的这个函数会提前返回 false。Go 仍可置左右标志。仅据这一处返回值不能推断 Odin 最终面向用户的文字。
+分岔需要更多信息。Odin 的 [IsFork](https://github.com/valhalla/valhalla/blob/f3c53616f3c61b2a2f3101f6884f6c33839c05b8/src/odin/maneuversbuilder.cc#L2563)从节点的相交边开始，先要求相交边数为一或二。部分分支继续检查节点分岔标记、道路等级和前向可通行性。[左右计数函数](https://github.com/valhalla/valhalla/blob/f3c53616f3c61b2a2f3101f6884f6c33839c05b8/src/odin/enhancedtrippath.cc#L1390)还会分别统计某一侧的相交边、方向相近的边及按交通方式允许驶出的边。
 
-## 环岛、汇入和叙述的差别
+Go 的 `alternatives` 已由规划器过滤，进入指引服务时只保留可供选择的方向。对每一侧，分岔规则最后只需记录有没有符合条件的备选。用一个假设路口比较这两种判据。
 
-**环岛。** Odin 在[累计环岛出口](https://github.com/valhalla/valhalla/blob/f3c53616f3c61b2a2f3101f6884f6c33839c05b8/src/odin/maneuversbuilder.cc#L1383)时读取通行侧，分别取右侧或左侧可驶出计数，并对部分自行车情形调整方式。[ProcessRoundabouts](https://github.com/valhalla/valhalla/blob/f3c53616f3c61b2a2f3101f6884f6c33839c05b8/src/odin/maneuversbuilder.cc#L3263) 处理道路名与出口标志，[配置分支](https://github.com/valhalla/valhalla/blob/f3c53616f3c61b2a2f3101f6884f6c33839c05b8/src/odin/maneuversbuilder.cc#L3323)还可将离环并进入环动作。Go 只数右侧非环行备选，正常驶出时固定保留离环动作。因此即使序号一致，步骤数也可能不同。
+- 来路朝北，所选普通道路朝 12°，三条同等级备选分别朝 0°、27°、90°。按[第五章](03-fork.qmd)的窗口，前两条通过，最后一条偏离前向。
+- 通过的两条相对角为 $-12^\circ$ 和 $+15^\circ$。在没有更早命中的特殊规则时，Go 返回走中间道路。
+- 如果提供给 Odin 的节点确有三条相交边，`IsFork` 在首项检查就返回假。只知道这个局部结果，还不能推出后续合并和叙述后的最终指令。
 
-**汇入。** Odin 的 [IsMergeManeuverType](https://github.com/valhalla/valhalla/blob/f3c53616f3c61b2a2f3101f6884f6c33839c05b8/src/odin/maneuversbuilder.cc#L2510) 在匝道转入非匝道时检查公路属性。对其中一类 trunk 或 primary 的判别，还要求单向、前向转角及相交道路名称一致。Go 按 `_link`、目标道路等级和角度推断，输入没有等价的单向和相交道路名称一致性标志。把普通连接道误标成匝道会直接影响判断。
+这里“相交边”与“可驶出备选”有各自的筛选过程。准备对照数据时，必须先列出经过方向和权限过滤前后的两张表。
 
-**文字与语音。** [NarrativeBuilder](https://github.com/valhalla/valhalla/blob/f3c53616f3c61b2a2f3101f6884f6c33839c05b8/src/odin/narrativebuilder.cc#L52) 按动作分别处理显示文本和多种语音提示，包含转向前后不同阶段。Go 的 Step 只有一条 `instruction`。它能解释取哪一支，却不能决定哪个时刻发出语音，也没有行驶车道和路口引导图数据。
+## 汇入、环岛与指令生成 {#环岛汇入和叙述的差别}
 
-## 如何设计可比较的实验
+**汇入。** [IsMergeManeuverType](https://github.com/valhalla/valhalla/blob/f3c53616f3c61b2a2f3101f6884f6c33839c05b8/src/odin/maneuversbuilder.cc#L2510)要求从匝道转入非匝道。若目标满足其高速判定，可以直接进入汇入分支。另一分支对于 trunk 或 primary 还要求单向、前向转角和相交边名称一致。Go 读取道路类别和偏转角。对驾车由连接道转入 primary 的 30° 转向，只要通过前置检查，就会提示汇入。要判断 Odin 的后一分支，尚缺单向和名称一致性信息。仅调整阈值无法补出这两项。
 
-若要比较两套系统，先把实际行经的道路、通行侧、交通方式和路口可选方向对齐，再以相同地理位置匹配动作。环岛宜把入口序号、绕行中途是否多报、出口位置分开记录。若一边配置为合并离环，直接比较列表长度会把配置差异计作错误。下一讲先在能保证输入字节相同的两套 Go 算法上检验这些问题。
+**环岛。** Odin [累计环岛出口](https://github.com/valhalla/valhalla/blob/f3c53616f3c61b2a2f3101f6884f6c33839c05b8/src/odin/maneuversbuilder.cc#L1383)时根据通行侧取相应方向的可驶出计数，部分骑行情形还会调整使用的交通方式。[环岛后处理](https://github.com/valhalla/valhalla/blob/f3c53616f3c61b2a2f3101f6884f6c33839c05b8/src/odin/maneuversbuilder.cc#L3263)整理出口路名与标志，并可按[配置](https://github.com/valhalla/valhalla/blob/f3c53616f3c61b2a2f3101f6884f6c33839c05b8/src/odin/maneuversbuilder.cc#L3323)将离环并入入环。Go 固定数右侧的非环行备选，有实际离环动作时将它保留为独立步骤。
+
+**指令生成。** Odin 的 [NarrativeBuilder](https://github.com/valhalla/valhalla/blob/f3c53616f3c61b2a2f3101f6884f6c33839c05b8/src/odin/narrativebuilder.cc#L52)对同一动作分别生成显示文字与不同阶段的语音指令。Go 只给每步填写一条中文文字。定位、提前提示和语音重播均需要调用方另行处理。
+
+## 对照实验的匹配单位 {#如何设计可比较的实验}
+
+比较两套实现时，先固定路网版本、通行方式、通行侧和行经的有向道路。相同起终点仍可能得到不同路线。随后把动作位置投影到同一条路线的累计里程上，保留经过次序，避免在自交点匹配到另一次经过。
+
+以环岛为例，可以分别记录入口是否包含正确序号，绕行时是否出现多余动作，以及出口位置能否从结果中恢复。若配置允许入口和出口合并，少一个步骤本身不足以认定漏报。对照结果还应注明缺少了哪类输入，使哪些规则无法独立验证。
+
+[下一章](architecture.qmd)回到 Go 服务，讨论如何使路口判别、动作归并和中文生成共用同一份路线。

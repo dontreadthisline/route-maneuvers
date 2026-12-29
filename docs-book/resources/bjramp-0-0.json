@@ -1,0 +1,171 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "distance": 183,
+    "duration": 9
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "level": 0,
+        "osm_way_id": 0,
+        "name": "",
+        "cost": 1,
+        "distance": 26,
+        "nav": {
+          "profile": "car",
+          "way_id": 116920067,
+          "name": "京藏高速",
+          "highway": "motorway",
+          "ref": "G6;G110",
+          "destination": "",
+          "roundabout": false,
+          "heading": 149.16000000000003,
+          "end_heading": 149.16000000000003,
+          "node": -1,
+          "alternatives": []
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.3447746,
+            40.0252003
+          ],
+          [
+            116.34477460409023,
+            40.02520030187
+          ],
+          [
+            116.34493255615234,
+            40.02499771118164
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "level": 0,
+        "osm_way_id": 116920072,
+        "name": "京藏高速",
+        "cost": 3,
+        "distance": 80,
+        "nav": {
+          "profile": "car",
+          "way_id": 116920072,
+          "name": "京藏高速",
+          "highway": "motorway",
+          "ref": "G6;G110",
+          "destination": "",
+          "roundabout": false,
+          "heading": 149.38,
+          "end_heading": 149.38,
+          "node": 225235,
+          "alternatives": []
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.34493255615234,
+            40.02499771118164
+          ],
+          [
+            116.34541320800781,
+            40.024375915527344
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "level": 0,
+        "osm_way_id": 22067184,
+        "name": "",
+        "cost": 4,
+        "distance": 58,
+        "nav": {
+          "profile": "car",
+          "way_id": 22067184,
+          "name": "",
+          "highway": "motorway_link",
+          "ref": "",
+          "destination": "",
+          "roundabout": false,
+          "heading": 165.77999999999997,
+          "end_heading": 165.77999999999997,
+          "node": 6044,
+          "alternatives": [
+            {
+              "way_id": 116920072,
+              "name": "京藏高速",
+              "highway": "motorway",
+              "ref": "G6;G110",
+              "destination": "",
+              "roundabout": false,
+              "heading": 148.48000000000002
+            }
+          ]
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.34541320800781,
+            40.024375915527344
+          ],
+          [
+            116.3455810546875,
+            40.023868560791016
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "level": 0,
+        "osm_way_id": 0,
+        "name": "",
+        "cost": 1,
+        "distance": 19,
+        "nav": {
+          "profile": "car",
+          "way_id": 29235318,
+          "name": "",
+          "highway": "motorway_link",
+          "ref": "",
+          "destination": "",
+          "roundabout": false,
+          "heading": 170.65999999999997,
+          "end_heading": 170.65999999999997,
+          "node": 6043,
+          "alternatives": []
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.3455810546875,
+            40.023868560791016
+          ],
+          [
+            116.34561768558291,
+            40.02369799818429
+          ],
+          [
+            116.3456177,
+            40.023698
+          ]
+        ]
+      }
+    }
+  ]
+}

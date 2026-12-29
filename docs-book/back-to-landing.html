@@ -1,0 +1,20 @@
+<style>
+#maneuvers-back-landing {
+  display: block; font: 500 12.5px ui-monospace, "SF Mono", Menlo, monospace;
+  color: #0e6b5c; text-decoration: none; padding: 3px 0 6px;
+  border-bottom: 1px solid rgba(14, 107, 92, .18); margin-bottom: 6px;
+}
+#maneuvers-back-landing:hover { color: #0a5246; }
+#maneuvers-back-landing .arr { margin-right: 4px; }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var nav = document.getElementById('quarto-sidebar');
+  if (!nav || document.getElementById('maneuvers-back-landing')) return;
+  var a = document.createElement('a');
+  a.id = 'maneuvers-back-landing';
+  a.href = 'index.html';  // 输出中落地页即站点根 index.html
+  a.innerHTML = '<span class="arr">&larr;</span> 路线转向指引';
+  nav.insertBefore(a, nav.firstChild);
+});
+</script>

@@ -1,44 +1,43 @@
----
-toc: false
----
+# 概述 {.unnumbered}
 
-# 封面 {.unnumbered}
+沿沪芦高速向北行驶，前方分出两条匝道。规划路线取右支，车头只需向右偏约 11°。如果这里没有左支，驾驶员顺着道路就能走对。有了左支，同样的转角却值得在分岔前提醒一句“靠右行驶”。
 
-```{=html}
-<div class="front">
-<div class="overline">ROUTE-MANEUVERS · 八讲</div>
-<div class="bookname">路线转向指引</div>
-<div class="subtitle">路口拓扑、动作归并与中文指令生成</div>
+路线规划已经选定了道路。转向指引要从规划结果中找出**需要驾驶员作出选择的位置**，说明应该怎样走。折线记录了车要经过的地方，判断路口还需要知道有哪些路可以走而没有被选中。
+
+~~~{=html}
+<figure class="plate">
 <svg viewBox="0 0 440 213" role="img" aria-label="沪芦高速选右支，十八里店绕过两条出路后从第三个出口离环">
 <g fill="none" stroke="#c9bd9c" stroke-width="1">
 <circle cx="106" cy="105" r="73"/><circle cx="106" cy="105" r="49"/><path d="M18 105H194M106 19V182M220 21V179M245 98H423M334 10V180" stroke-dasharray="4 5"/>
 <circle cx="334" cy="98" r="73"/><circle cx="334" cy="98" r="49"/></g>
-<g stroke="#35567f" stroke-width="3" fill="none"><path d="M106 105L92 21m-4 10 4-10 7 8M288 115L263 158m-1-11 1 11 10-4M362 138L395 176m-10-3 10 3-1-10"/><path d="M312 54A49 49 0 0 1 379 79" stroke-dasharray="4 4"/></g>
-<g fill="none" stroke="#a63a2a" stroke-width="4" stroke-linejoin="round"><path d="M108 182L106 105L120 21m-7 8 7-8 4 10M276 16L312 54A49 49 0 1 0 379 79L425 47m-12 1 12-1-4 11"/></g>
-<g fill="#f7f2e6" stroke="#2f6b52" stroke-width="2.5"><circle cx="106" cy="105" r="5"/><circle cx="312" cy="54" r="5"/><circle cx="288" cy="115" r="5"/><circle cx="362" cy="138" r="5"/><circle cx="379" cy="79" r="5"/></g>
-<text x="136" y="44">9.38°</text><text x="27" y="44">350.60°</text><text x="244" y="146">1</text><text x="402" y="166">2</text><text x="394" y="39" fill="#a63a2a">3</text>
+<g stroke="#455ca3" stroke-width="3" fill="none"><path d="M106 105L92 21m-4 10 4-10 7 8M288 115L263 158m-1-11 1 11 10-4M362 138L395 176m-10-3 10 3-1-10"/><path d="M312 54A49 49 0 0 1 379 79" stroke-dasharray="4 4"/></g>
+<g fill="none" stroke="#b64420" stroke-width="4" stroke-linejoin="round"><path d="M108 182L106 105L120 21m-7 8 7-8 4 10M276 16L312 54A49 49 0 1 0 379 79L425 47m-12 1 12-1-4 11"/></g>
+<g fill="#faf9f6" stroke="#096456" stroke-width="2.5"><circle cx="106" cy="105" r="5"/><circle cx="312" cy="54" r="5"/><circle cx="288" cy="115" r="5"/><circle cx="362" cy="138" r="5"/><circle cx="379" cy="79" r="5"/></g>
+<text x="136" y="44">9.38°</text><text x="27" y="44">350.60°</text><text x="244" y="146">1</text><text x="402" y="166">2</text><text x="394" y="39" fill="#b64420">3</text>
 <g text-anchor="middle"><text x="106" y="207">沪芦高速 · 靠右</text><text x="334" y="207">十八里店 · 第三出口</text></g>
 </svg>
-</div>
-```
+<figcaption>红线是规划路线，蓝线是未选道路。左图需要比较两条匝道的方向。右图需要沿环路数出已经过的出口。两图均为示意。</figcaption>
+</figure>
+~~~
 
-沪芦高速北端，规划路线向右偏了 10.86°。导航屏若只显示“直行”，司机仍要在两条匝道间选择。北京十八里店环岛里，车沿四段折线连续转向，司机在入口就需要知道从第几个出口离开。
+## 同一条路线的两种读法
 
-这两个问题都要用到**路线没有走的路**。从一份已规划的 GeoJSON 出发，逐段检查出边、方位和道路属性，直到能把一句中文指令对应到地图上的一段路线。
+北京十八里店的这条路线共 1,232 米。规划器把它分为八段，其中四段沿环岛行驶。把相邻路段的方向和道路编号交给几何算法，在环岛入口得到“右转进入十八里店环岛”，行驶 82 米后又得到一次向左前方的提示。
 
-```{=html}
-<nav class="syllabus" aria-label="八讲大纲">
-<a href="01-contract.html"><span>01</span>路线与路口的拓扑契约<small>规划服务必须随折线交付哪些信息？</small></a>
-<a href="02-bearing.html"><span>02</span>端点方位与相对转角<small>跨过正北时，怎样判断左右？</small></a>
-<a href="03-fork.html"><span>03</span>高速分流与普通分岔<small>沪芦高速和京藏高速为何给出不同提示？</small></a>
-<a href="04-ring.html"><span>04</span>环岛出口的顺序统计<small>十八里店的四段环路中有几处可以驶离？</small></a>
-<a href="05-combine.html"><span>05</span>动作归并与里程守恒<small>八个原始段怎样对应到四条指令？</small></a>
-<a href="06-delivery.html"><span>06</span>中文生成与请求时序<small>何时显示指令，缺少拓扑时如何处理？</small></a>
-<a href="07-odin.html"><span>07</span>与 Odin 的实现比较<small>转角表相同，动作边界也会相同吗？</small></a>
-<a href="08-replay.html"><span>08</span>道路回放与实验边界<small>四十项检查能支持哪些判断？</small></a>
-</nav>
-```
+改用路口记录，可以在入口就告诉驾驶员“进入环岛，从第3个出口驶出”。要确定这个序号，必须沿环路向前检查，数出到达目标出口以前还可以从哪些地方驶离。
 
-[阅读第一讲](01-contract.qmd)　·　[项目源码](https://github.com/dontreadthisline/route-maneuvers)　·　[地图书架](https://dontreadthisline.github.io/map/)
+| 行进区间 / 米 | 行驶动作 | 本步里程 / 米 |
+|:--|:--|--:|
+| 0 至 540 | 沿大羊坊路向东南出发 | 540 |
+| 540 至 658 | 进入环岛，从第3个出口驶出 | 118 |
+| 658 至 1,232 | 驶出环岛 | 574 |
 
-实现版本 [b576b2a](https://github.com/dontreadthisline/route-maneuvers/blob/b576b2a9a3cdb098d00e93a276804274324a7abb/README.md)。道路数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，ODbL。封面朱线为规划路线，蓝线为其他出路。
+两种描述对应同一条折线。前者在局部识别方向变化，后者将一段连续绕行看作一次选择。表中的 118 米是进入环岛后要行驶的里程。驾驶员还要走多远才到入口，取决于车辆在这条路线上的当前位置。
+
+## 哪些结论可以核对
+
+可以逐段查验的量包括方位、出口数和里程。还可以要求每段道路恰好归入一个步骤。至于一个缓弯是否值得提示、两条接近的道路何时算作分岔，要根据通行条件和提示规则判断。即使里程相加完全正确，也可能把驾驶员引向错误的分支。
+
+[第一章](problem.qmd)定义路线、路口和步骤。[第二章](02-bearing.qmd)与[第三章](baseline.qmd)先求一份只依赖路线本身的结果，再用成对算例说明缺少哪些信息。随后用[沪芦高速分流](03-fork.qmd)和[十八里店环岛](04-ring.qmd)逐项推导动作。[第十章](06-delivery.qmd)给出三份可直接回放的路线，复核这些算例无需安装路网数据库。
+
+道路数据来自 [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)，按 ODbL 授权。文中道路属性以随书快照为准。

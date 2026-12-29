@@ -1,40 +1,28 @@
-# 路线与路口的拓扑契约
+# 路口拓扑与道路属性 {#路线与路口的拓扑契约}
 
-客户端已经拿到一条驾车路线。它要在高速分流处显示“靠右行驶”，同时高亮此后 112 米。仅保留起终点和折线，仍能画出这 112 米，却无法判断左边有没有同样向前的路。怎样让指引服务获得这些信息，又不必为每次请求重新查询地图？
+一条从高架下穿过的道路可以和路线在平面上相交，但车没有机会从桥上驶入它。相反，分流处两条道路的方位可能只差几度，却要在路口前作出选择。怎样从规划所用的路网中取出这些选择，并与路线上的位置一一对应？
 
-## 服务之间传递什么
+## 路线中的局部路网 {#服务之间传递什么}
 
-调用方先向 go-osr 请求路线，把响应体原样交给 `POST /api/maneuvers`。规划阶段知道车辆从哪条边到达、当前方式能走哪些路、最终取了哪一条。此时枚举其余出边，能保留路径搜索所用的道路方向与楼层条件。代价是请求变大，而且同一份路线无法直接改作其他交通方式的指引。
+对给定路线 $P$，指引计算只需观察沿线的转移。每次转移包括来路、选定出路以及当前通行条件下可供选择的其他出路。若在一个路口有 $q_i$ 条备选，只需附上 $q_i$ 条道路属性和起始方位。它们之后通向哪些路口、到终点还有多远，在本次指引里都用不到。
 
-```{=html}
-<figure class="plate">
-<svg viewBox="0 0 430 342" role="img" aria-label="规划器向调用方返回带拓扑的路线。控制器解码，应用服务在两套算法中选一种，叙述层写入中文，再由控制器返回结果">
-<g fill="#f2ecdc" stroke="#b7ab8a"><rect x="8" y="7" width="128" height="45"/><rect x="280" y="7" width="142" height="45"/><rect x="8" y="95" width="414" height="239" fill="none"/><rect x="29" y="141" width="372" height="36"/><rect x="29" y="210" width="168" height="42"/><rect x="233" y="210" width="168" height="42"/><rect x="29" y="285" width="372" height="33"/></g>
-<g stroke="#6b6150" fill="none" stroke-width="1.6"><path d="M136 30H280m-8-5 8 5-8 5M310 52V95m-5-8 5 8 5-8M215 121V141m-5-8 5 8 5-8M215 177V193H113V210m-5-8 5 8 5-8M215 193H317V210m-5-8 5 8 5-8M113 252V269H317V252M215 269V285m-5-8 5 8 5-8"/></g>
-<path d="M401 302H412V111H393V52m-5 8 5-8 5 8" stroke="#a63a2a" fill="none" stroke-width="2"/>
-<g text-anchor="middle"><text x="72" y="35">go-osr</text><text x="208" y="21">折线 + nav</text><text x="351" y="35">调用方</text><text x="264" y="79">POST</text><text x="359" y="79" fill="#a63a2a">步骤</text><text x="215" y="117">路由与 HTTP 控制器 · 限流、解码、编码</text><text x="215" y="165">services.Generate · 全程选择一种算法</text><text x="113" y="237" fill="#2f6b52">topology.Build</text><text x="317" y="237" fill="#35567f">baseline.Build</text><text x="215" y="308">narrative · 逐步填写中文</text></g>
-</svg>
-<figcaption><b>图 1.1</b>框内为指引服务。两种算法共用 Route 和 Step。控制器等整条路线处理成功后才编码响应，服务没有到规划器的回调。</figcaption>
-</figure>
-```
+这样的表示保留了行驶次序。若同一路口在一条路线中出现两次，来向或选定出路可能发生变化。以节点编号为键保存唯一的备选表，会混淆两次经过时可选的方向。按段号保存记录，第二次经过时可以有独立的备选集合。
 
-[路由表](https://github.com/dontreadthisline/route-maneuvers/blob/b576b2a9a3cdb098d00e93a276804274324a7abb/routes/web.go)将请求交给同一个控制器。[应用服务](https://github.com/dontreadthisline/route-maneuvers/blob/b576b2a9a3cdb098d00e93a276804274324a7abb/app/services/maneuvers.go)先确定算法，后选择与之配套的中文生成函数。返回值包含 `locale`（当前为 `zh-CN`）、`algorithm` 和有序的 `maneuvers`。客户端用 `action` 选图标，用 `first` 到 `last` 取原始折线，展示 `instruction`。步骤编号与原始段号有各自的用途。
+## 以出段起点定位路口 {#路口记录挂在出段上}
 
-## 路口记录挂在出段上
+go-osr 输出的 GeoJSON 集合中，第 $i$ 个 Feature 表示第 $i$ 段。坐标沿行进方向排列，每个点先经度后纬度，采用 WGS84。`properties.distance` 给出本段米数。下面省去 `properties` 前缀，记上一有效段为 $p$。
 
-输入为非空 FeatureCollection。第 $i$ 个 Feature 按行进方向排列，几何是 WGS84 LineString，坐标先经度后纬度。`properties.distance` 是本段米数。设前一有效段为 $p$，当前段为 $i$，两段的交界处有三组方向。
+| 字段 | 对应量 | 读取位置 |
+|:--|:--:|:--|
+| `nav.end_heading` | $h^-$ | 第 $p$ 段末端 |
+| `nav.heading` | $h$ | 第 $i$ 段起点 |
+| `nav.alternatives` | $A_i$ | 第 $i$ 段起点 |
 
-| 读取位置 | 路口含义 |
-|:---|:---|
-| `p.nav.end_heading` | 车辆抵达时的方向 |
-| `i.nav.heading` | 规划选中的出向 |
-| `i.nav.alternatives` | 在当前段起点可以改走的其他出边 |
-
-这里省略了 `properties` 前缀。`i.nav.end_heading` 要留给**下一个**路口。若在上一段查 alternatives，取到的会是上游路口的备选项。沪芦高速样本的第 1 段恰好没有备选项，第 2 段才有左支。下面摘取第 2 段的 nav，角度保留两位，省略空字符串和部分字段。
+沪芦高速在第 2 段起点分流。下面摘录这一段的路口信息，方位保留两位小数。第 1 段的备选列表恰好为空，若从第 1 段读取备选，就会错过左支。
 
 ```json
 {
-  "node": 176706, "profile": "car",
+  "profile": "car", "node": 176706,
   "way_id": 10560364, "highway": "motorway_link",
   "heading": 9.38, "end_heading": 15.20,
   "roundabout": false,
@@ -45,18 +33,36 @@
 }
 ```
 
-`node` 是提取包内的节点下标，更新路网后可能改变。核对真实位置宜同时保存坐标和道路序列。`way_id` 指 OSM 道路，`highway` 表示类别，`name` 和 `ref` 分别提供名称与编号，`destination` 提供路牌去向。`roundabout` 标记环行边。`profile` 影响驾车专用规则。
+此处的 `node` 是当前路网包里的节点下标。若更新路网后要复核这一处，宜同时保存坐标、来路和出路编号。`way_id` 对应 OSM 道路，`highway` 给出道路类别。名称 `name` 和编号 `ref` 可用来判断相邻道路是否连续，`destination` 用于提示路牌去向。`roundabout` 标记正在行经的环行道路。
 
-## 哪些出边会留下
+## 从关联道路到可驶出的方向 {#哪些出边会留下}
 
-[go-osr 的 alternatives](https://github.com/dontreadthisline/go-osr/blob/017aff0e8af2292c42df164f5dcfd50b61ef633b/internal/routing/navigation.go)遍历节点关联的道路位置，对每个位置分别检查两个方向。越过道路端点、方向不通、下一节点不可达或楼层不通的候选会被排除。再排除选定出边与沿原路返回的方向。实现用折线中的绝对位置和方向区分两条边，同一条 way 在自交处可以出现多次。
+[规划器的候选枚举](https://github.com/dontreadthisline/go-osr/blob/017aff0e8af2292c42df164f5dcfd50b61ef633b/internal/routing/navigation.go)先找到节点在各条道路上的位置。对每个位置，沿折线下标增加和减少的方向分别试走一步。若该方向越过道路端点，或在当前方式、方向、节点通行性和楼层条件下不可达，就排除这一项。再去掉已选中的出向和沿来路原路返回的方向。
 
-首尾接驳有两种编号。外层 `osm_way_id` 为 0 时，实际匹配到的道路仍可能写在 `nav.way_id`。沪芦高速末段外层为 0，内层为 1208851432，仍在匝道上。若只看外层编号，会把这 13 米当作离开路网的接驳。
+考虑一条依次经过 $A,B,C,B,D$ 的道路。在 $B$ 处，同一编号既有从第一次出现的位置去往 $C$ 的方向，又有从第二次出现的位置去往 $D$ 的方向。只按道路编号去重会丢失一个方向。规划器用折线中的位置及行进方向区分候选。
 
-## 校验能保证到哪一步
+~~~{=html}
+<figure class="plate">
+<svg viewBox="0 0 460 245" role="img" aria-label="同一条道路先从 A 到 B，再经 C 回到 B，最后到 D。B 在道路中有两个位置。">
+<path d="M34 142H172Q185 42 261 42Q337 42 337 142H172V209" stroke="#096456" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<g fill="none" stroke-width="3" stroke="#096456">
+<path d="M90 135l13 7-13 7M180 75l14-5 2 14M241 135l-13 7 13 7M165 176l7 13 7-13"/></g>
+<g fill="#faf9f6" stroke="#096456" stroke-width="2.5"><circle cx="34" cy="142" r="5"/><circle cx="261" cy="42" r="5"/><circle cx="172" cy="209" r="5"/></g>
+<circle cx="172" cy="142" r="7" fill="#b64420"/>
+<g text-anchor="middle"><text x="34" y="123">A</text><text x="153" y="125" fill="#b64420">B</text><text x="261" y="25">C</text><text x="201" y="216">D</text><text x="269" y="102">第一次离开 B</text><text x="77" y="191">第二次离开 B</text><text x="370" y="196">A → B → C → B → D</text></g>
+</svg>
+<figcaption><b>图 4.1</b>按图示方向经过节点 B。第一次可沿道路进入上方的环路，第二次可继续去往 D。C 与 B 之间两段弧线上的形状点从略。</figcaption>
+</figure>
+~~~
 
-[路线类型](https://github.com/dontreadthisline/route-maneuvers/blob/b576b2a9a3cdb098d00e93a276804274324a7abb/internal/route/route.go)与[拓扑构建器](https://github.com/dontreadthisline/route-maneuvers/blob/b576b2a9a3cdb098d00e93a276804274324a7abb/internal/topology/topology.go)检查段类型、非空坐标、前两维非空且在经纬度范围内，要求每段距离在 $[0,10^8]$ 米内。相邻端点局部距离超过 3 米则拒绝。服务直接累计所给米数，未验证其与几何长度相等。生产者仍应给 LineString 至少两个点，当前检查只要求非空。
+用 $(k,\sigma)$ 表示道路中第 $k$ 个位置以及下标变化方向 $\sigma\in\{-1,+1\}$。在示意图省略形状点后的序列中，从零编号，两次向前离开 $B$ 分别记为 $(1,+1)$ 和 $(3,+1)$。实际实现将位置换算到整个折线数组的绝对下标。若沿某方向直到下一个节点都找不到与路口相距至少 0.1 米的顶点，便无法得到有效的出向，也不把它列为备选。
 
-拓扑模式先检查每段 nav，包括随后可能跳过的零长段。方位须在 $[0,360]$ 度内，主边的 nav 编号不能为负，外层编号非零时内层不能为零。非零编号是否相等、备选项是否漏列、禁转是否完整，都无法据此确认。Go 的数值字段缺失会得到零值，恰好正北也是 0°。缺少 alternatives 与空数组在判别时同样表示没有备选。
+还有一种容易误读的编号。沪芦高速末段的 `osm_way_id` 为零，`nav.way_id` 却为 1208851432。起终点在道路中间时，外层可用零表示接驳，内层仍能记录实际匹配的道路。[几何基线](baseline.qmd)依据外层编号生成“前往终点附近”，拓扑算法则沿匝道继续行驶。两次调用使用同一份请求。
 
-因此，遇到分流提示缺失，先检查出段中的候选和交通方式，再检查[相对转角](02-bearing.qmd)。单凭一次成功响应无法证明道路信息齐全。
+## 输入校验的范围 {#校验能保证到哪一步}
+
+[路线类型](https://github.com/dontreadthisline/route-maneuvers/blob/b576b2a9a3cdb098d00e93a276804274324a7abb/internal/route/route.go)要求非空 FeatureCollection。每段必须为 Feature，具有非空的 LineString 坐标和 $[0,10^8]$ 米内的距离。经纬度必须有效。相邻段的首尾相隔超过 3 米时拒绝请求。实现接受单个坐标的非空数组，生产者仍应提供至少两个位置来描述一条线。
+
+[拓扑算法](https://github.com/dontreadthisline/route-maneuvers/blob/b576b2a9a3cdb098d00e93a276804274324a7abb/internal/topology/topology.go)先检查所有段的路口记录，包括随后会吸收的零长段。选定出路的内层编号不得为负，外层非零时内层也须非零。起终方位及备选方位须在 $[0,360]$ 度内。
+
+这只能排除部分输入错误。两个非零编号是否一致、方向是否与折线相符、备选是否完整，都没有独立路网可供核对。缺少方位这个数值字段时，Go 解码得到零，恰好与正北相同。删去左支也能得到一份格式完全合法的路线。[下一章](03-fork.qmd)先固定坐标和方位，只改变左支类别，观察指令如何变化。

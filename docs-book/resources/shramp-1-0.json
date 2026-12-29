@@ -1,0 +1,207 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "distance": 563,
+    "duration": 25
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "level": 0,
+        "osm_way_id": 0,
+        "name": "",
+        "cost": 1,
+        "distance": 14,
+        "nav": {
+          "profile": "car",
+          "way_id": 488755909,
+          "name": "沪芦高速",
+          "highway": "motorway",
+          "ref": "S2",
+          "destination": "",
+          "roundabout": false,
+          "heading": 355.67,
+          "end_heading": 355.67,
+          "node": -1,
+          "alternatives": []
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.6437721,
+            31.1501717
+          ],
+          [
+            121.64377212170169,
+            31.150171701406613
+          ],
+          [
+            121.64376068115234,
+            31.150300979614258
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "level": 0,
+        "osm_way_id": 488755908,
+        "name": "沪芦高速",
+        "cost": 16,
+        "distance": 437,
+        "nav": {
+          "profile": "car",
+          "way_id": 488755908,
+          "name": "沪芦高速",
+          "highway": "motorway",
+          "ref": "S2",
+          "destination": "",
+          "roundabout": false,
+          "heading": 356.85,
+          "end_heading": 358.52,
+          "node": 2400846,
+          "alternatives": []
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.64376068115234,
+            31.150300979614258
+          ],
+          [
+            121.64373016357422,
+            31.150775909423828
+          ],
+          [
+            121.64369201660156,
+            31.15128517150879
+          ],
+          [
+            121.64369201660156,
+            31.15153694152832
+          ],
+          [
+            121.64366912841797,
+            31.1522159576416
+          ],
+          [
+            121.64360809326172,
+            31.154232025146484
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "level": 0,
+        "osm_way_id": 10560364,
+        "name": "",
+        "cost": 7,
+        "distance": 99,
+        "nav": {
+          "profile": "car",
+          "way_id": 10560364,
+          "name": "",
+          "highway": "motorway_link",
+          "ref": "",
+          "destination": "",
+          "roundabout": false,
+          "heading": 9.379999999999995,
+          "end_heading": 15.199999999999989,
+          "node": 176706,
+          "alternatives": [
+            {
+              "way_id": 295357865,
+              "name": "",
+              "highway": "motorway_link",
+              "ref": "",
+              "destination": "外环隧道",
+              "roundabout": false,
+              "heading": 350.6
+            }
+          ]
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.64360809326172,
+            31.154232025146484
+          ],
+          [
+            121.6436538696289,
+            31.154300689697266
+          ],
+          [
+            121.64366149902344,
+            31.154508590698242
+          ],
+          [
+            121.6436767578125,
+            31.15471076965332
+          ],
+          [
+            121.6436996459961,
+            31.154874801635742
+          ],
+          [
+            121.64372253417969,
+            31.15499496459961
+          ],
+          [
+            121.64376068115234,
+            31.155115127563477
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "level": 0,
+        "osm_way_id": 0,
+        "name": "",
+        "cost": 1,
+        "distance": 13,
+        "nav": {
+          "profile": "car",
+          "way_id": 1208851432,
+          "name": "",
+          "highway": "motorway_link",
+          "ref": "",
+          "destination": "",
+          "roundabout": false,
+          "heading": 18.610000000000014,
+          "end_heading": 18.610000000000014,
+          "node": 8252251,
+          "alternatives": []
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            121.64376068115234,
+            31.155115127563477
+          ],
+          [
+            121.64380178238609,
+            31.15521959319924
+          ],
+          [
+            121.6438087,
+            31.1552176
+          ]
+        ]
+      }
+    }
+  ]
+}

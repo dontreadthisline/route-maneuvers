@@ -1,0 +1,399 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "distance": 1232,
+    "duration": 81
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "level": 0,
+        "osm_way_id": 0,
+        "name": "",
+        "cost": 0,
+        "distance": 4,
+        "nav": {
+          "profile": "car",
+          "way_id": 164930263,
+          "name": "大羊坊路",
+          "highway": "secondary",
+          "ref": "",
+          "destination": "",
+          "roundabout": false,
+          "heading": 142.48000000000002,
+          "end_heading": 142.48000000000002,
+          "node": -1,
+          "alternatives": []
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.4863464,
+            39.8394821
+          ],
+          [
+            116.48634643286783,
+            39.83948211937827
+          ],
+          [
+            116.48637390136719,
+            39.839454650878906
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "level": 0,
+        "osm_way_id": 164930263,
+        "name": "大羊坊路",
+        "cost": 32,
+        "distance": 536,
+        "nav": {
+          "profile": "car",
+          "way_id": 164930263,
+          "name": "大羊坊路",
+          "highway": "secondary",
+          "ref": "",
+          "destination": "",
+          "roundabout": false,
+          "heading": 141.3,
+          "end_heading": 139.97000000000003,
+          "node": 841295,
+          "alternatives": [
+            {
+              "way_id": 1297600165,
+              "name": "",
+              "highway": "tertiary",
+              "ref": "",
+              "destination": "",
+              "roundabout": false,
+              "heading": 178.09000000000003
+            }
+          ]
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.48637390136719,
+            39.839454650878906
+          ],
+          [
+            116.48774719238281,
+            39.838138580322266
+          ],
+          [
+            116.49037170410156,
+            39.83573913574219
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "level": 0,
+        "osm_way_id": 29380252,
+        "name": "十八里店环岛",
+        "cost": 2,
+        "distance": 33,
+        "nav": {
+          "profile": "car",
+          "way_id": 29380252,
+          "name": "十八里店环岛",
+          "highway": "secondary",
+          "ref": "",
+          "destination": "",
+          "roundabout": true,
+          "heading": 217.52,
+          "end_heading": 181.87,
+          "node": 23316,
+          "alternatives": []
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.49037170410156,
+            39.83573913574219
+          ],
+          [
+            116.49026489257812,
+            39.83563232421875
+          ],
+          [
+            116.49024200439453,
+            39.835540771484375
+          ],
+          [
+            116.4902572631836,
+            39.835453033447266
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "level": 0,
+        "osm_way_id": 29380252,
+        "name": "十八里店环岛",
+        "cost": 2,
+        "distance": 30,
+        "nav": {
+          "profile": "car",
+          "way_id": 29380252,
+          "name": "十八里店环岛",
+          "highway": "secondary",
+          "ref": "",
+          "destination": "",
+          "roundabout": true,
+          "heading": 146.99,
+          "end_heading": 116.32999999999998,
+          "node": 23313,
+          "alternatives": [
+            {
+              "way_id": 241619183,
+              "name": "",
+              "highway": "residential",
+              "ref": "",
+              "destination": "",
+              "roundabout": false,
+              "heading": 209.85
+            }
+          ]
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.4902572631836,
+            39.835453033447266
+          ],
+          [
+            116.49034118652344,
+            39.83535385131836
+          ],
+          [
+            116.49043273925781,
+            39.835304260253906
+          ],
+          [
+            116.49053192138672,
+            39.83528137207031
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "level": 0,
+        "osm_way_id": 29380252,
+        "name": "十八里店环岛",
+        "cost": 1,
+        "distance": 19,
+        "nav": {
+          "profile": "car",
+          "way_id": 29380252,
+          "name": "十八里店环岛",
+          "highway": "secondary",
+          "ref": "",
+          "destination": "",
+          "roundabout": true,
+          "heading": 77.35000000000002,
+          "end_heading": 77.35000000000002,
+          "node": 107777,
+          "alternatives": []
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.49053192138672,
+            39.83528137207031
+          ],
+          [
+            116.49064636230469,
+            39.83528518676758
+          ],
+          [
+            116.49075317382812,
+            39.83531951904297
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "level": 0,
+        "osm_way_id": 241594797,
+        "name": "十八里店环岛",
+        "cost": 2,
+        "distance": 36,
+        "nav": {
+          "profile": "car",
+          "way_id": 241594797,
+          "name": "十八里店环岛",
+          "highway": "secondary",
+          "ref": "",
+          "destination": "",
+          "roundabout": true,
+          "heading": 38.30000000000001,
+          "end_heading": 358.13,
+          "node": 23311,
+          "alternatives": [
+            {
+              "way_id": 30052542,
+              "name": "大羊坊路",
+              "highway": "secondary",
+              "ref": "",
+              "destination": "",
+              "roundabout": false,
+              "heading": 139.68
+            }
+          ]
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.49075317382812,
+            39.83531951904297
+          ],
+          [
+            116.49083709716797,
+            39.83537673950195
+          ],
+          [
+            116.49089050292969,
+            39.835453033447266
+          ],
+          [
+            116.49090576171875,
+            39.83554458618164
+          ],
+          [
+            116.49088287353516,
+            39.83563232421875
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "level": 0,
+        "osm_way_id": 55894115,
+        "name": "",
+        "cost": 31,
+        "distance": 425,
+        "nav": {
+          "profile": "car",
+          "way_id": 55894115,
+          "name": "",
+          "highway": "unclassified",
+          "ref": "",
+          "destination": "",
+          "roundabout": false,
+          "heading": 55.10000000000002,
+          "end_heading": 91.60000000000002,
+          "node": 23314,
+          "alternatives": [
+            {
+              "way_id": 241594797,
+              "name": "十八里店环岛",
+              "highway": "secondary",
+              "ref": "",
+              "destination": "",
+              "roundabout": true,
+              "heading": 324.67
+            }
+          ]
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.49088287353516,
+            39.83563232421875
+          ],
+          [
+            116.49120330810547,
+            39.8358039855957
+          ],
+          [
+            116.49443054199219,
+            39.8356819152832
+          ],
+          [
+            116.49585723876953,
+            39.83565139770508
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "level": 0,
+        "osm_way_id": 0,
+        "name": "",
+        "cost": 11,
+        "distance": 149,
+        "nav": {
+          "profile": "car",
+          "way_id": 55894115,
+          "name": "",
+          "highway": "unclassified",
+          "ref": "",
+          "destination": "",
+          "roundabout": false,
+          "heading": 95.16000000000003,
+          "end_heading": 95.16000000000003,
+          "node": 107799,
+          "alternatives": [
+            {
+              "way_id": 55894124,
+              "name": "",
+              "highway": "unclassified",
+              "ref": "",
+              "destination": "",
+              "roundabout": false,
+              "heading": 3.5500000000000114
+            }
+          ]
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            116.49585723876953,
+            39.83565139770508
+          ],
+          [
+            116.49758990384488,
+            39.835531232689945
+          ],
+          [
+            116.4975899,
+            39.8355312
+          ]
+        ]
+      }
+    }
+  ]
+}
